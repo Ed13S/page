@@ -58,7 +58,7 @@
   <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
   <!-- Header Section -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm relative">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div class="flex items-center gap-3">
@@ -115,7 +115,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
                 <label for="ai-provider" class="block text-xs font-medium text-slate-700 mb-1">Service Provider</label>
-                <select id="ai-provider" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-500 bg-white">
+                <select id="ai-provider" class="relative z-10 w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-500 bg-white">
                   <option value="openrouter" selected>OpenRouter / Custom OpenAI-compatible</option>
                   <option value="gemini">Google Gemini</option>
                   <option value="openai">OpenAI</option>
@@ -325,6 +325,8 @@
   const DEFAULT_AI_PROVIDER = 'openrouter'; // 'openrouter' | 'gemini' | 'openai'
   const DEFAULT_AI_API_KEY = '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'; // OpenRouter key here
   const DEFAULT_AI_MODEL = 'openrouter/free'; // Any OpenRouter model ID
+  const DEFAULT_NTFY_TOPIC = 'year4'; // Preserved configuration constant
+  const DEFAULT_NTFY_SERVER = 'https://ntfy.sh'; // Preserved configuration constant
 
   // =========================================================================
   // Curriculum Data (Foundation Level A through Level 6)
@@ -560,36 +562,60 @@
     // Initialization
     // =========================================================================
     function init() {
-      // Load saved checks
+      // Load saved checks safely
       try {
         const savedChecks = localStorage.getItem(STORAGE_KEY_CHECKS);
-        if (savedChecks) checkedItems = JSON.parse(savedChecks);
+        if (savedChecks) {
+          const parsed = JSON.parse(savedChecks);
+          if (parsed && typeof parsed === 'object') checkedItems = parsed;
+        }
       } catch (e) {
         console.warn('Could not load saved checklist state:', e);
       }
 
-      // Load saved settings (fall back to hardcoded DEFAULT_* constants if not set)
+      // Load saved settings safely (fall back to hardcoded DEFAULT_* constants if not set)
       try {
         const savedSettings = JSON.parse(localStorage.getItem(STORAGE_KEY_SETTINGS) || '{}');
-        if (savedSettings.studentName) document.getElementById('student-name').value = savedSettings.studentName;
-        document.getElementById('ai-provider').value = savedSettings.aiProvider ?? DEFAULT_AI_PROVIDER;
-        document.getElementById('ai-api-key').value = savedSettings.aiApiKey ?? DEFAULT_AI_API_KEY;
-        document.getElementById('ai-model').value = savedSettings.aiModel ?? DEFAULT_AI_MODEL;
-        if (savedSettings.aiBaseUrl) document.getElementById('ai-base-url').value = savedSettings.aiBaseUrl;
+        const studentNameEl = document.getElementById('student-name');
+        const providerEl = document.getElementById('ai-provider');
+        const apiKeyEl = document.getElementById('ai-api-key');
+        const modelEl = document.getElementById('ai-model');
+        const baseUrlEl = document.getElementById('ai-base-url');
+
+        if (studentNameEl && savedSettings.studentName) studentNameEl.value = savedSettings.studentName;
+        if (providerEl) providerEl.value = savedSettings.aiProvider || DEFAULT_AI_PROVIDER;
+        if (apiKeyEl) apiKeyEl.value = typeof savedSettings.aiApiKey === 'string' && savedSettings.aiApiKey.length > 0 ? savedSettings.aiApiKey : DEFAULT_AI_API_KEY;
+        if (modelEl) modelEl.value = typeof savedSettings.aiModel === 'string' && savedSettings.aiModel.length > 0 ? savedSettings.aiModel : DEFAULT_AI_MODEL;
+        if (baseUrlEl && savedSettings.aiBaseUrl) baseUrlEl.value = savedSettings.aiBaseUrl;
       } catch (e) {
         console.warn('Could not load saved settings:', e);
       }
 
       // Set default date to today if empty
-      const dateInput = document.getElementById('assessment-date');
-      const today = new Date().toISOString().split('T')[0];
-      dateInput.value = today;
+      try {
+        const dateInput = document.getElementById('assessment-date');
+        if (dateInput && !dateInput.value) {
+          dateInput.value = new Date().toISOString().split('T')[0];
+        }
+      } catch (e) {
+        console.warn('Could not set default date:', e);
+      }
 
-      syncAiProviderUI();
-      updateAiDot();
-      renderLevels();
-      updateProgressUI();
-      bindEvents();
+      // Bind listeners first so controls always work even if a UI helper encounters an issue
+      try {
+        bindEvents();
+      } catch (e) {
+        console.error('Error binding events:', e);
+      }
+
+      try {
+        syncAiProviderUI();
+        updateAiDot();
+        renderLevels();
+        updateProgressUI();
+      } catch (e) {
+        console.error('Error rendering initial UI:', e);
+      }
     }
 
     // =========================================================================
@@ -606,26 +632,30 @@
     function saveSettings() {
       try {
         const settings = {
-          studentName: document.getElementById('student-name').value.trim(),
-          aiProvider: document.getElementById('ai-provider').value,
-          aiApiKey: document.getElementById('ai-api-key').value.trim(),
-          aiModel: document.getElementById('ai-model').value.trim(),
-          aiBaseUrl: document.getElementById('ai-base-url').value.trim()
+          studentName: (document.getElementById('student-name')?.value || '').trim(),
+          aiProvider: document.getElementById('ai-provider')?.value || DEFAULT_AI_PROVIDER,
+          aiApiKey: (document.getElementById('ai-api-key')?.value || '').trim(),
+          aiModel: (document.getElementById('ai-model')?.value || '').trim(),
+          aiBaseUrl: (document.getElementById('ai-base-url')?.value || '').trim()
         };
         localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(settings));
         updateAiDot();
 
         const badge = document.getElementById('settings-saved-badge');
-        badge.classList.remove('hidden');
-        setTimeout(() => badge.classList.add('hidden'), 1800);
+        if (badge) {
+          badge.classList.remove('hidden');
+          clearTimeout(window.__settingsBadgeTimer);
+          window.__settingsBadgeTimer = setTimeout(() => badge.classList.add('hidden'), 1800);
+        }
       } catch (e) {
         console.warn('Failed to save settings:', e);
       }
     }
 
     function updateAiDot() {
-      const key = document.getElementById('ai-api-key').value.trim();
+      const key = (document.getElementById('ai-api-key')?.value || '').trim();
       const dot = document.getElementById('ai-status-dot');
+      if (!dot) return;
       if (key) {
         dot.classList.remove('bg-slate-300');
         dot.classList.add('bg-violet-500');
@@ -636,10 +666,13 @@
     }
 
     function syncAiProviderUI() {
-      const provider = document.getElementById('ai-provider').value;
+      const providerEl = document.getElementById('ai-provider');
       const apiKeyInput = document.getElementById('ai-api-key');
       const modelInput = document.getElementById('ai-model');
       const customUrlWrap = document.getElementById('ai-custom-url-wrap');
+      if (!providerEl || !apiKeyInput || !modelInput || !customUrlWrap) return;
+
+      const provider = providerEl.value;
       if (provider === 'gemini') {
         apiKeyInput.placeholder = 'Paste your Gemini API key';
         modelInput.placeholder = 'gemini-2.5-flash';
@@ -650,7 +683,7 @@
         customUrlWrap.classList.add('hidden');
       } else {
         apiKeyInput.placeholder = 'sk-or-v1-...';
-        modelInput.placeholder = 'openai/gpt-4o-mini';
+        modelInput.placeholder = 'openrouter/free';
         customUrlWrap.classList.remove('hidden');
       }
     }
@@ -808,20 +841,210 @@
 
       const overallPct = total > 0 ? Math.round((completed / total) * 100) : 0;
       const l4Pct = l4Total > 0 ? Math.round((l4Completed / l4Total) * 100) : 0;
-      const needsWork = total - completed;
 
-      document.getElementById('overall-percent').textContent = `${overallPct}%`;
-      document.getElementById('overall-count-text').textContent = `${completed} / ${total} skills`;
-      document.getElementById('overall-bar').style.width = `${overallPct}%`;
+      const overallPercentEl = document.getElementById('overall-percent');
+      const overallCountEl = document.getElementById('overall-count-text');
+      const overallBarEl = document.getElementById('overall-bar');
+      if (overallPercentEl) overallPercentEl.textContent = `${overallPct}%`;
+      if (overallCountEl) overallCountEl.textContent = `${completed} / ${total} skills`;
+      if (overallBarEl) overallBarEl.style.width = `${overallPct}%`;
 
-      document.getElementById('level4-percent').textContent = `${l4Pct}%`;
-    document.getElementById('level4-count-text').textContent = `${l4Completed} / ${l4Total} skills`;
-    document.getElementById('level4-bar').style.width = `${l4Pct}%`;
-  }
+      const l4PercentEl = document.getElementById('level4-percent');
+      const l4CountEl = document.getElementById('level4-count-text');
+      const l4BarEl = document.getElementById('level4-bar');
+      if (l4PercentEl) l4PercentEl.textContent = `${l4Pct}%`;
+      if (l4CountEl) l4CountEl.textContent = `${l4Completed} / ${l4Total} skills`;
+      if (l4BarEl) l4BarEl.style.width = `${l4Pct}%`;
+    }
 
-  // =========================================================================
-  // Generate Plain-Text Summary Report
-  // =========================================================================
+    // =========================================================================
+    // Summary & Recommendation Generation
+    // =========================================================================
+    function buildSummaryPrompt() {
+      const studentName = (document.getElementById('student-name')?.value || '').trim();
+      const dateVal = (document.getElementById('assessment-date')?.value || new Date().toISOString().split('T')[0]);
+
+      const completedByLevel = [];
+      const needsWorkYear4AndEarlier = [];
+      const upcomingRoadMap = [];
+
+      CURRICULUM_DATA.forEach(level => {
+        const tag = level.level || level.title;
+        const doneItems = level.items.filter(i => !!checkedItems[i.id]).map(i => i.text);
+        const missingItems = level.items.filter(i => !checkedItems[i.id]).map(i => i.text);
+
+        completedByLevel.push(`${level.title} (${tag}): ${doneItems.length}/${level.items.length} done`);
+
+        if (level.id === 'level-4' || level.id.startsWith('found') || level.id === 'level-2' || level.id === 'level-3') {
+          if (missingItems.length > 0) {
+            needsWorkYear4AndEarlier.push({
+              levelTitle: level.title,
+              isTarget: !!level.isTarget,
+              items: missingItems
+            });
+          }
+        } else if (missingItems.length > 0) {
+          upcomingRoadMap.push({
+            levelTitle: level.title,
+            items: missingItems
+          });
+        }
+      });
+
+      const priorityBlock = needsWorkYear4AndEarlier.length > 0
+        ? needsWorkYear4AndEarlier.map(g =>
+            `[${g.levelTitle}${g.isTarget ? ' - End of Year 4 Target' : ''}]\n- ${g.items.join('\n- ')}`
+          ).join('\n\n')
+        : 'All Foundation through Level 4 items are currently checked off.';
+
+      const nextStepsBlock = upcomingRoadMap.length > 0
+        ? upcomingRoadMap.map(g =>
+            `[${g.levelTitle}]\n- ${g.items.slice(0, 6).join('\n- ')}${g.items.length > 6 ? `\n- ...and ${g.items.length - 6} more` : ''}`
+          ).join('\n\n')
+        : 'All upcoming path items checked off.';
+
+      return [
+        'You are a warm, encouraging mathematics tutor helping a parent or educator support a student who has just finished Year 4 (Level 4).',
+        'Do NOT mention "AI", "Level 5", or "Level 6" to the student, and do not make the student feel behind or overwhelmed.',
+        'Treat Foundation through Level 4 as the core Year 4 completion check, and treat Next Steps (Part A and Part B) as a gentle, encouraging look at skills ahead.',
+        studentName ? `Student Name: ${studentName}` : 'Student Name: Not specified',
+        `Date: ${dateVal}`,
+        `Progress Snapshot:\n${completedByLevel.join('\n')}`,
+        `Core Year 4 & Earlier Areas to Work On:\n${priorityBlock}`,
+        `Encouraging Upcoming Path (do not label as Year 5/6 or sound intimidating):\n${nextStepsBlock}`,
+        'Provide a clear, practical summary with:',
+        '1. Priority Focus Areas (starting with Level 4 and any earlier gaps)',
+        '2. Practical Home/Classroom Activities (hands-on, low-stress ideas)',
+        '3. Encouraging Next Steps Ahead'
+      ].join('\n\n');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function renderAiRecommendations(summaryText, metaLabel = '') {
+      const card = document.getElementById('ai-recommendations-card');
+      const contentEl = document.getElementById('ai-recommendations-content');
+      const metaEl = document.getElementById('ai-meta-text');
+      if (!card || !contentEl) return;
+
+      lastAiSummary = String(summaryText || '').trim();
+      if (metaEl && metaLabel) {
+        metaEl.textContent = metaLabel;
+      }
+
+      const paragraphs = lastAiSummary
+        .split(/\n{2,}/)
+        .map(p => p.trim())
+        .filter(Boolean);
+
+      contentEl.innerHTML = paragraphs.length > 0
+        ? paragraphs.map(p => `<p class="whitespace-pre-line text-sm text-slate-700 leading-relaxed">${escapeHtml(p)}</p>`).join('')
+        : `<p class="text-sm text-slate-500">No summary content generated.</p>`;
+
+      card.classList.remove('hidden');
+      card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function buildLocalFallbackSummary() {
+      const baseReport = generateReportText();
+      return `${baseReport}\n\nSUGGESTED NEXT STEPS:\n• Focus first on unchecked Level 4 items using everyday real-world examples (cooking measurements, money, fractions on a number line, and symmetry).\n• Keep sessions short, encouraging, and hands-on, gradually introducing upcoming topics as confidence builds.`;
+    }
+
+    async function analyzeWithAI() {
+      const btn = document.getElementById('analyze-ai-btn');
+      const btnText = document.getElementById('analyze-ai-btn-text');
+      const provider = (document.getElementById('ai-provider')?.value || DEFAULT_AI_PROVIDER).trim();
+      const apiKey = (document.getElementById('ai-api-key')?.value || DEFAULT_AI_API_KEY || '').trim();
+      const customModel = (document.getElementById('ai-model')?.value || DEFAULT_AI_MODEL || '').trim();
+      const customUrl = (document.getElementById('ai-base-url')?.value || '').trim();
+
+      const prompt = buildSummaryPrompt();
+
+      if (btn) btn.disabled = true;
+      if (btnText) btnText.textContent = 'Generating...';
+
+      try {
+        if (!apiKey) {
+          const fallback = buildLocalFallbackSummary();
+          renderAiRecommendations(fallback, 'Generated from checklist progress (no API key set)');
+          showToast('Generated summary from your checklist.', 'info');
+          return;
+        }
+
+        let replyText = '';
+        let usedModel = customModel;
+
+        if (provider === 'gemini') {
+          usedModel = customModel || 'gemini-2.5-flash';
+          const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(usedModel)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: prompt }] }]
+            })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            throw new Error(data?.error?.message || `Gemini request failed (${res.status})`);
+          }
+          replyText = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('\n').trim() || '';
+        } else {
+          const isOpenAI = provider === 'openai';
+          usedModel = customModel || (isOpenAI ? 'gpt-4o-mini' : 'openrouter/free');
+          const endpoint = isOpenAI
+            ? 'https://api.openai.com/v1/chat/completions'
+            : (customUrl || 'https://openrouter.ai/api/v1/chat/completions');
+
+          const headers = {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${apiKey}`
+          };
+          if (!isOpenAI) {
+            headers['HTTP-Referer'] = window.location.origin || 'https://localhost';
+            headers['X-Title'] = 'Mathematics Curriculum Checklist';
+          }
+
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers,
+            body: JSON.stringify({
+              model: usedModel,
+              messages: [{ role: 'user', content: prompt }]
+            })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            throw new Error(data?.error?.message || `Service request failed (${res.status})`);
+          }
+          replyText = data?.choices?.[0]?.message?.content?.trim() || '';
+        }
+
+        if (!replyText) {
+          throw new Error('Empty response returned from service.');
+        }
+
+        renderAiRecommendations(replyText, `Model: ${usedModel}`);
+        showToast('Learning summary ready!', 'success');
+      } catch (err) {
+        console.warn('Summary generation fell back to checklist report:', err);
+        const fallback = `${buildLocalFallbackSummary()}\n\n(Note: Could not reach external service — ${err && err.message ? err.message : 'network error'}.)`;
+        renderAiRecommendations(fallback, 'Generated locally from checklist');
+        showToast('Used local checklist summary due to service error.', 'info');
+      } finally {
+        if (btn) btn.disabled = false;
+        if (btnText) btnText.textContent = 'Generate Summary';
+      }
+    }
+
+    // =========================================================================
     // Generate Plain-Text Summary Report
     // =========================================================================
     function generateReportText() {
@@ -893,237 +1116,52 @@
     }
 
     // =========================================================================
-    // Analyze Checklist with AI (Gemini / OpenAI / OpenRouter)
-  // =========================================================================
-  function buildAiPrompt() {
-    const studentName = document.getElementById('student-name').value.trim() || 'the student';
-    const completedByLevel = [];
-    const needsWorkByLevel = [];
-
-    CURRICULUM_DATA.forEach(level => {
-      const internalLabel = level.level ? `${level.level} (displayed in UI as "${level.title}")` : level.title;
-      const done = level.items.filter(i => !!checkedItems[i.id]).map(i => i.text);
-      const todo = level.items.filter(i => !checkedItems[i.id]).map(i => i.text);
-      if (done.length > 0) completedByLevel.push(`${internalLabel} (${done.length}/${level.items.length}):\n- ${done.join('\n- ')}`);
-      if (todo.length > 0) needsWorkByLevel.push(`${internalLabel} (${todo.length}/${level.items.length} remaining):\n- ${todo.join('\n- ')}`);
-    });
-
-    return `You are an experienced Australian primary school maths teacher reviewing the mathematics curriculum checklist for ${studentName}, who has JUST FINISHED Year 4.
-The checklist includes Foundation Level A through Level 4, as well as Level 5 and Level 6 (which are shown to the student neutrally as "Next Steps — Part A" and "Next Steps — Part B" so they aren't intimidated).
-
-COMPLETED SKILLS:
-${completedByLevel.length ? completedByLevel.join('\n\n') : 'None checked yet.'}
-
-NOT YET CHECKED:
-${needsWorkByLevel.length ? needsWorkByLevel.join('\n\n') : 'All skills are checked off!'}
-
-Please provide clear, concise, encouraging diagnostic feedback structured into these exact 3 sections using plain text headings:
-1. PRIORITY AREAS TO WORK ON (FOUNDATION–LEVEL 4)
-Prioritize any gaps in Foundation Level A through Level 4 first, highlighting which prerequisite skills are most important to solidify now that they have just finished Year 4.
-
-2. WHERE THEY ARE HEADING NEXT (LEVEL 5 & LEVEL 6 ROADMAP)
-Briefly highlight the key Level 5 and Level 6 concepts they are heading into next as an encouraging, approachable roadmap—plus give 2-3 simple, practical everyday activities to build confidence without sounding intimidating.
-
-3. STRENGTHS SUMMARY
-Briefly celebrate what ${studentName} has already mastered.
-
-Keep the response warm, practical, easy for a parent or teacher to read, and concise (under 450 words). Do not use markdown tables.`;
-  }
-
-    function escapeHtml(str) {
-      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    }
-
-    function formatAiTextToHtml(rawText) {
-      const lines = rawText.split(/\r?\n/);
-      let html = '';
-      let inList = false;
-
-      const closeList = () => {
-        if (inList) {
-          html += '</ul>';
-          inList = false;
-        }
-      };
-
-      lines.forEach(rawLine => {
-        const line = rawLine.trim();
-        if (!line) {
-          closeList();
-          return;
-        }
-
-        // Heading detection (numbered 1. / ## / **Heading**)
-        const cleanHeading = line.replace(/^#+\s*/, '').replace(/^\*\*(.*)\*\*$/, '$1');
-        if (/^(#+\s|\d+\.\s+[A-Z\s&]{4,}|(PRIORITY AREAS|SUGGESTED PRACTICAL|STRENGTHS SUMMARY))/i.test(line)) {
-          closeList();
-          html += `<h3 class="text-sm font-bold text-indigo-900 pt-2 first:pt-0">${escapeHtml(cleanHeading)}</h3>`;
-          return;
-        }
-
-        // Bullet detection
-        if (/^[-*•]\s+/.test(line)) {
-          if (!inList) {
-            html += '<ul class="list-disc pl-5 space-y-1.5 text-slate-700">';
-            inList = true;
-          }
-          const content = escapeHtml(line.replace(/^[-*•]\s+/, '')).replace(/\*\*(.*?)\*\*/g, '<strong class="text-slate-900">$1</strong>');
-          html += `<li>${content}</li>`;
-          return;
-        }
-
-        closeList();
-        const content = escapeHtml(line).replace(/\*\*(.*?)\*\*/g, '<strong class="text-slate-900">$1</strong>');
-        html += `<p class="text-slate-700">${content}</p>`;
-      });
-
-      closeList();
-      return html;
-    }
-
-    async function analyzeWithAI() {
-      const provider = document.getElementById('ai-provider').value;
-      const apiKey = document.getElementById('ai-api-key').value.trim();
-      const modelOverride = document.getElementById('ai-model').value.trim();
-      const customBaseUrl = document.getElementById('ai-base-url').value.trim();
-
-      if (!apiKey) {
-        showToast('Please enter an API key in Settings.', 'error');
-        document.getElementById('settings-panel').classList.remove('hidden');
-        document.getElementById('ai-api-key').focus();
-        return;
-      }
-
-      // Check if checklist is completely empty
-      const totalChecked = Object.values(checkedItems).filter(Boolean).length;
-      if (totalChecked === 0) {
-        showToast('Please check off at least one skill (or review the checklist) before generating a summary.', 'info');
-      }
-
-      const btn = document.getElementById('analyze-ai-btn');
-      const btnText = document.getElementById('analyze-ai-btn-text');
-      const card = document.getElementById('ai-recommendations-card');
-      const contentEl = document.getElementById('ai-recommendations-content');
-      const metaEl = document.getElementById('ai-meta-text');
-
-      btn.disabled = true;
-      btnText.textContent = 'Generating...';
-      card.classList.remove('hidden');
-      contentEl.innerHTML = `
-        <div class="flex items-center gap-3 py-4 text-violet-700">
-          <svg class="animate-spin w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
-          </svg>
-          <span class="text-sm font-medium">Generating summary...</span>
-        </div>
-      `;
-      card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-
-      const prompt = buildAiPrompt();
-      let modelUsed = '';
-      let responseText = '';
-
-      try {
-        if (provider === 'gemini') {
-          modelUsed = modelOverride || 'gemini-2.5-flash';
-          const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelUsed)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-          const res = await fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              contents: [{ parts: [{ text: prompt }] }],
-              generationConfig: { temperature: 0.4, maxOutputTokens: 900 }
-            })
-          });
-          if (!res.ok) {
-            const errData = await res.json().catch(() => ({}));
-            throw new Error(errData?.error?.message || `HTTP ${res.status}`);
-          }
-          const data = await res.json();
-          responseText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-        } else {
-          // OpenAI or OpenRouter / Custom OpenAI-compatible
-          const isOpenAI = provider === 'openai';
-          modelUsed = modelOverride || (isOpenAI ? 'gpt-4o-mini' : 'openai/gpt-4o-mini');
-          const url = isOpenAI
-            ? 'https://api.openai.com/v1/chat/completions'
-            : (customBaseUrl || 'https://openrouter.ai/api/v1/chat/completions');
-
-          const headers = {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${apiKey}`
-          };
-          // Include recommended OpenRouter headers when calling OpenRouter
-          if (url.includes('openrouter.ai')) {
-            headers['HTTP-Referer'] = window.location.origin || 'https://github.com';
-            headers['X-Title'] = 'Mathematics Curriculum Checklist';
-          }
-
-          const res = await fetch(url, {
-            method: 'POST',
-            headers,
-            body: JSON.stringify({
-              model: modelUsed,
-              messages: [{ role: 'user', content: prompt }],
-              temperature: 0.4,
-              max_tokens: 900
-            })
-          });
-          if (!res.ok) {
-            const errData = await res.json().catch(() => ({}));
-            throw new Error(errData?.error?.message || `HTTP ${res.status}`);
-          }
-          const data = await res.json();
-          responseText = data?.choices?.[0]?.message?.content || '';
-        }
-
-        if (!responseText.trim()) {
-          throw new Error('No response content returned.');
-        }
-
-        lastAiSummary = responseText.trim();
-        contentEl.innerHTML = formatAiTextToHtml(lastAiSummary);
-        metaEl.textContent = `Model: ${modelUsed} • ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
-        showToast('Learning summary generated!', 'success');
-      } catch (err) {
-        console.error('Summary generation error:', err);
-        contentEl.innerHTML = `
-          <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm space-y-1">
-            <p class="font-semibold">Could not generate summary</p>
-            <p class="text-xs">${escapeHtml(err.message || 'Check your API key, model name, or network connection and try again.')}</p>
-          </div>
-        `;
-        showToast(`Summary error: ${err.message}`, 'error');
-      } finally {
-        btn.disabled = false;
-        btnText.textContent = 'Generate Summary';
-      }
-    }
-
+    // Copy Summary Helpers (iFrame-safe fallback)
     // =========================================================================
-    // Copy AI Report to Clipboard
-    // Copy Report to Clipboard (iFrame-safe fallback)
-    // =========================================================================
-    function copyReportToClipboard() {
-      const text = generateReportText();
+    function copyPlainText(text, successMessage = 'Copied to clipboard!') {
       const textarea = document.createElement('textarea');
       textarea.value = text;
       textarea.style.position = 'fixed';
       textarea.style.opacity = '0';
       document.body.appendChild(textarea);
+      textarea.focus();
       textarea.select();
       try {
         const ok = document.execCommand('copy');
         if (ok) {
-          showToast('Report copied to clipboard!', 'success');
-        } else {
-          showToast('Could not copy report. Please try again.', 'error');
+          showToast(successMessage, 'success');
+          return true;
         }
+        showToast('Could not copy to clipboard. Please try again.', 'error');
+        return false;
       } catch (e) {
         showToast('Clipboard copy failed.', 'error');
+        return false;
       } finally {
         document.body.removeChild(textarea);
+      }
+    }
+
+    function copyReportToClipboard() {
+      const text = generateReportText();
+      copyPlainText(text, 'Report copied to clipboard!');
+    }
+
+    function copyAiReportToClipboard() {
+      const contentEl = document.getElementById('ai-recommendations-content');
+      const textToCopy = (lastAiSummary && lastAiSummary.trim()) || (contentEl ? contentEl.innerText.trim() : '');
+      if (!textToCopy) {
+        showToast('Generate a summary first before copying.', 'info');
+        return;
+      }
+      const copied = copyPlainText(textToCopy, 'Summary copied to clipboard!');
+      if (copied) {
+        const label = document.getElementById('copy-ai-report-text');
+        if (label) {
+          const prev = label.textContent;
+          label.textContent = 'Copied!';
+          setTimeout(() => { label.textContent = prev || 'Copy Summary'; }, 1800);
+        }
       }
     }
 
@@ -1157,47 +1195,76 @@ Keep the response warm, practical, easy for a parent or teacher to read, and con
     // =========================================================================
     function bindEvents() {
       // Toggle settings panel
-      document.getElementById('toggle-settings-btn').addEventListener('click', () => {
-        document.getElementById('settings-panel').classList.toggle('hidden');
-      });
+      const toggleSettingsBtn = document.getElementById('toggle-settings-btn');
+      const settingsPanel = document.getElementById('settings-panel');
+      if (toggleSettingsBtn && settingsPanel) {
+        toggleSettingsBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          settingsPanel.classList.toggle('hidden');
+        });
+      }
 
       // Persist inputs
       ['student-name', 'ai-api-key', 'ai-model', 'ai-base-url'].forEach(id => {
-        document.getElementById(id).addEventListener('input', saveSettings);
-      });
-
-      document.getElementById('ai-provider').addEventListener('change', () => {
-        syncAiProviderUI();
-        saveSettings();
-      });
-
-      // Toggle API key visibility
-      document.getElementById('toggle-api-key-btn').addEventListener('click', () => {
-        const input = document.getElementById('ai-api-key');
-        const eyeOpen = document.getElementById('eye-icon-open');
-        const eyeClosed = document.getElementById('eye-icon-closed');
-        if (input.type === 'password') {
-          input.type = 'text';
-          eyeOpen.classList.add('hidden');
-          eyeClosed.classList.remove('hidden');
-        } else {
-          input.type = 'password';
-          eyeOpen.classList.remove('hidden');
-          eyeClosed.classList.add('hidden');
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener('input', saveSettings);
+          el.addEventListener('change', saveSettings);
         }
       });
 
+      const providerSelect = document.getElementById('ai-provider');
+      if (providerSelect) {
+        providerSelect.addEventListener('change', () => {
+          syncAiProviderUI();
+          saveSettings();
+        });
+      }
+
+      // Toggle API key visibility
+      const toggleApiKeyBtn = document.getElementById('toggle-api-key-btn');
+      if (toggleApiKeyBtn) {
+        toggleApiKeyBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const input = document.getElementById('ai-api-key');
+          const eyeOpen = document.getElementById('eye-icon-open');
+          const eyeClosed = document.getElementById('eye-icon-closed');
+          if (!input) return;
+          if (input.type === 'password') {
+            input.type = 'text';
+            if (eyeOpen) eyeOpen.classList.add('hidden');
+            if (eyeClosed) eyeClosed.classList.remove('hidden');
+          } else {
+            input.type = 'password';
+            if (eyeOpen) eyeOpen.classList.remove('hidden');
+            if (eyeClosed) eyeClosed.classList.add('hidden');
+          }
+        });
+      }
+
       // Summary buttons & filter/modal controls
-      document.getElementById('analyze-ai-btn').addEventListener('click', analyzeWithAI);
-      document.getElementById('copy-ai-report-btn').addEventListener('click', copyAiReportToClipboard);
-      document.getElementById('close-ai-card-btn').addEventListener('click', () => {
-        document.getElementById('ai-recommendations-card').classList.add('hidden');
-      });
-      document.getElementById('copy-report-btn').addEventListener('click', copyReportToClipboard);
+      const analyzeBtn = document.getElementById('analyze-ai-btn');
+      if (analyzeBtn) analyzeBtn.addEventListener('click', analyzeWithAI);
+
+      const copySummaryBtn = document.getElementById('copy-ai-report-btn');
+      if (copySummaryBtn) copySummaryBtn.addEventListener('click', copyAiReportToClipboard);
+
+      const closeSummaryBtn = document.getElementById('close-ai-card-btn');
+      if (closeSummaryBtn) {
+        closeSummaryBtn.addEventListener('click', () => {
+          const card = document.getElementById('ai-recommendations-card');
+          if (card) card.classList.add('hidden');
+        });
+      }
+
+      const copyReportBtn = document.getElementById('copy-report-btn');
+      if (copyReportBtn) copyReportBtn.addEventListener('click', copyReportToClipboard);
 
       document.querySelectorAll('.filter-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          activeFilter = btn.dataset.filter;
+          activeFilter = btn.dataset.filter || 'all';
           document.querySelectorAll('.filter-btn').forEach(b => {
             if (b === btn) {
               b.className = 'filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-slate-900 shadow-sm';
@@ -1209,84 +1276,106 @@ Keep the response warm, practical, easy for a parent or teacher to read, and con
         });
       });
 
-      document.getElementById('expand-all-btn').addEventListener('click', () => {
-        CURRICULUM_DATA.forEach(l => { expandedLevels[l.id] = true; });
-        renderLevels();
-      });
+      const expandAllBtn = document.getElementById('expand-all-btn');
+      if (expandAllBtn) {
+        expandAllBtn.addEventListener('click', () => {
+          CURRICULUM_DATA.forEach(l => { expandedLevels[l.id] = true; });
+          renderLevels();
+        });
+      }
 
-      document.getElementById('collapse-all-btn').addEventListener('click', () => {
-        expandedLevels = {};
-        renderLevels();
-      });
+      const collapseAllBtn = document.getElementById('collapse-all-btn');
+      if (collapseAllBtn) {
+        collapseAllBtn.addEventListener('click', () => {
+          expandedLevels = {};
+          renderLevels();
+        });
+      }
 
       const confirmModal = document.getElementById('confirm-modal');
-      document.getElementById('reset-progress-btn').addEventListener('click', () => {
-        confirmModal.classList.remove('hidden');
-      });
-      document.getElementById('cancel-reset-btn').addEventListener('click', () => {
-        confirmModal.classList.add('hidden');
-      });
-      document.getElementById('confirm-reset-btn').addEventListener('click', () => {
-        checkedItems = {};
-        saveChecks();
-        renderLevels();
-        updateProgressUI();
-        confirmModal.classList.add('hidden');
-        showToast('All checkboxes have been cleared.', 'info');
-      });
+      const resetProgressBtn = document.getElementById('reset-progress-btn');
+      const cancelResetBtn = document.getElementById('cancel-reset-btn');
+      const confirmResetBtn = document.getElementById('confirm-reset-btn');
+
+      if (resetProgressBtn && confirmModal) {
+        resetProgressBtn.addEventListener('click', () => confirmModal.classList.remove('hidden'));
+      }
+      if (cancelResetBtn && confirmModal) {
+        cancelResetBtn.addEventListener('click', () => confirmModal.classList.add('hidden'));
+      }
+      if (confirmResetBtn) {
+        confirmResetBtn.addEventListener('click', () => {
+          checkedItems = {};
+          saveChecks();
+          renderLevels();
+          updateProgressUI();
+          if (confirmModal) confirmModal.classList.add('hidden');
+          showToast('All checkboxes have been cleared.', 'info');
+        });
+      }
 
       // Delegated events for accordions & checkboxes
       const container = document.getElementById('levels-container');
-      container.addEventListener('click', (e) => {
-        const checkAllBtn = e.target.closest('[data-check-all]');
-        if (checkAllBtn) {
-          const level = CURRICULUM_DATA.find(l => l.id === checkAllBtn.dataset.checkAll);
-          if (level) {
-            level.items.forEach(item => checkedItems[item.id] = true);
-            saveChecks();
+      if (container) {
+        container.addEventListener('click', (e) => {
+          const checkAllBtn = e.target.closest('[data-check-all]');
+          if (checkAllBtn) {
+            e.preventDefault();
+            e.stopPropagation();
+            const level = CURRICULUM_DATA.find(l => l.id === checkAllBtn.dataset.checkAll);
+            if (level) {
+              level.items.forEach(item => { checkedItems[item.id] = true; });
+              saveChecks();
+              renderLevels();
+              updateProgressUI();
+            }
+            return;
+          }
+
+          const uncheckAllBtn = e.target.closest('[data-uncheck-all]');
+          if (uncheckAllBtn) {
+            e.preventDefault();
+            e.stopPropagation();
+            const level = CURRICULUM_DATA.find(l => l.id === uncheckAllBtn.dataset.uncheckAll);
+            if (level) {
+              level.items.forEach(item => { delete checkedItems[item.id]; });
+              saveChecks();
+              renderLevels();
+              updateProgressUI();
+            }
+            return;
+          }
+
+          const toggleHeader = e.target.closest('[data-toggle-level]');
+          if (toggleHeader) {
+            const levelId = toggleHeader.dataset.toggleLevel;
+            expandedLevels[levelId] = !expandedLevels[levelId];
             renderLevels();
-            updateProgressUI();
           }
-          return;
-        }
+        });
 
-        const uncheckAllBtn = e.target.closest('[data-uncheck-all]');
-        if (uncheckAllBtn) {
-          const level = CURRICULUM_DATA.find(l => l.id === uncheckAllBtn.dataset.uncheckAll);
-          if (level) {
-            level.items.forEach(item => delete checkedItems[item.id]);
+        container.addEventListener('change', (e) => {
+          if (e.target.matches('input[data-item-id]')) {
+            const itemId = e.target.dataset.itemId;
+            if (e.target.checked) {
+              checkedItems[itemId] = true;
+            } else {
+              delete checkedItems[itemId];
+            }
             saveChecks();
-            renderLevels();
             updateProgressUI();
+            renderLevels();
           }
-          return;
-        }
-
-        const toggleHeader = e.target.closest('[data-toggle-level]');
-        if (toggleHeader) {
-          const levelId = toggleHeader.dataset.toggleLevel;
-          expandedLevels[levelId] = !expandedLevels[levelId];
-          renderLevels();
-        }
-      });
-
-      container.addEventListener('change', (e) => {
-        if (e.target.matches('input[data-item-id]')) {
-          const itemId = e.target.dataset.itemId;
-          if (e.target.checked) {
-            checkedItems[itemId] = true;
-          } else {
-            delete checkedItems[itemId];
-          }
-          saveChecks();
-          updateProgressUI();
-          renderLevels();
-        }
-      });
+        });
+      }
     }
 
-    // Start app on load
-    window.addEventListener('DOMContentLoaded', init);
+    // Start app on load (or immediately if DOM is already ready)
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
   </script>
 </body>
 </html>
