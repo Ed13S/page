@@ -85,31 +85,24 @@
               <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
             </svg>
-            <span>AI &amp; ntfy Settings</span>
-            <span id="ntfy-status-dot" class="w-2 h-2 rounded-full bg-amber-400" title="ntfy status"></span>
-            <span id="ai-status-dot" class="w-2 h-2 rounded-full bg-slate-300" title="AI API status"></span>
-          </button>
-          <button id="header-send-btn" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition-all">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
-            </svg>
-            Send Results
+            <span>Service Settings</span>
+            <span id="ai-status-dot" class="w-2 h-2 rounded-full bg-slate-300" title="Service status"></span>
           </button>
         </div>
       </div>
 
-      <!-- Collapsible AI & ntfy Settings Panel -->
+      <!-- Collapsible Settings Panel -->
       <div id="settings-panel" class="hidden mt-4 pt-4 border-t border-slate-200">
-        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-5">
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <h2 class="text-sm font-semibold text-slate-800">AI &amp; Notification Settings</h2>
+              <h2 class="text-sm font-semibold text-slate-800">Summary Service Settings</h2>
               <p class="text-xs text-slate-500">All keys and settings are stored <span class="font-semibold text-slate-700">only in your browser's localStorage</span> — nothing is ever sent to GitHub or any third-party server.</p>
             </div>
             <span id="settings-saved-badge" class="hidden text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-1 rounded-md self-start sm:self-center">Saved locally</span>
           </div>
 
-          <!-- AI Provider Settings -->
+          <!-- Summary Service Settings -->
           <div class="bg-white border border-slate-200 rounded-xl p-3.5 space-y-3">
             <div class="flex items-center gap-2">
               <span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-violet-100 text-violet-700">
@@ -117,11 +110,11 @@
                   <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
                 </svg>
               </span>
-              <h3 class="text-xs font-bold text-slate-800 uppercase tracking-wider">AI Recommendations API</h3>
+              <h3 class="text-xs font-bold text-slate-800 uppercase tracking-wider">Summary Service Settings</h3>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <label for="ai-provider" class="block text-xs font-medium text-slate-700 mb-1">AI Provider</label>
+                <label for="ai-provider" class="block text-xs font-medium text-slate-700 mb-1">Service Provider</label>
                 <select id="ai-provider" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-500 bg-white">
                   <option value="openrouter" selected>OpenRouter / Custom OpenAI-compatible</option>
                   <option value="gemini">Google Gemini</option>
@@ -153,36 +146,8 @@
               <input type="url" id="ai-base-url" placeholder="https://openrouter.ai/api/v1/chat/completions" value="https://openrouter.ai/api/v1/chat/completions" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-500 bg-white" />
             </div>
             <p class="text-[11px] text-slate-500">Privacy note: Since this app is designed for GitHub Pages, your API key stays strictly inside this browser tab's <code class="bg-slate-100 px-1 rounded">localStorage</code> and is never committed to your repository.</p>
-          </div>
-
-          <!-- ntfy.sh Settings -->
-          <div class="bg-white border border-slate-200 rounded-xl p-3.5 space-y-3">
-            <div class="flex items-center gap-2">
-              <span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-indigo-100 text-indigo-700">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
-                </svg>
-              </span>
-              <h3 class="text-xs font-bold text-slate-800 uppercase tracking-wider">ntfy.sh Push Notifications</h3>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div>
-                <label for="ntfy-topic" class="block text-xs font-medium text-slate-700 mb-1">Topic Name <span class="text-rose-500">*</span></label>
-                <input type="text" id="ntfy-topic" placeholder="my-yr4-maths-check-9281" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white" />
-                <p class="text-[11px] text-slate-500 mt-1">Think of this like a private channel name. Pick something unique (e.g. maths-check-yourname-492) and subscribe to that same exact name in the ntfy app on your phone.</p>
-              </div>
-              <div>
-                <label for="ntfy-server" class="block text-xs font-medium text-slate-700 mb-1">Server URL (optional)</label>
-                <input type="url" id="ntfy-server" placeholder="https://ntfy.sh" value="https://ntfy.sh" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white" />
-                <p class="text-[11px] text-slate-500 mt-1">Leave this as https://ntfy.sh unless you host your own ntfy server.</p>
-              </div>
-              <div>
-                <label for="ntfy-token" class="block text-xs font-medium text-slate-700 mb-1">Access Token (optional)</label>
-                <input type="password" id="ntfy-token" placeholder="tk_..." autocomplete="off" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white" />
-              </div>
-            </div>
             <div class="p-3 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-[11px] leading-relaxed">
-              <strong>Security Warning for GitHub Pages:</strong> If you hardcode a real API key inside <code class="bg-amber-100/80 px-1 rounded">index.html</code> and publish it to a <strong>PUBLIC</strong> GitHub repository, anyone can see and use it (and providers like OpenAI/Gemini may auto-revoke exposed keys). Only enter keys in the browser UI above if your repo is public.
+              <strong>Security Warning for GitHub Pages:</strong> If you hardcode a real API key inside <code class="bg-amber-100/80 px-1 rounded">index.html</code> and publish it to a <strong>PUBLIC</strong> GitHub repository, anyone can see and use it (and providers may auto-revoke exposed keys). Only enter keys in the browser UI above if your repo is public.
             </div>
           </div>
         </div>
@@ -286,7 +251,7 @@
       <p class="text-xs text-slate-500 mt-1">Try switching back to "All Skills" to see the full checklist.</p>
     </div>
 
-    <!-- AI Recommendations Card -->
+    <!-- Learning Summary Card -->
     <section id="ai-recommendations-card" class="hidden bg-white rounded-2xl border border-violet-200 shadow-sm overflow-hidden">
       <div class="px-5 py-4 bg-gradient-to-r from-violet-50 via-indigo-50 to-white border-b border-violet-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="flex items-center gap-2.5">
@@ -296,67 +261,56 @@
             </svg>
           </div>
           <div>
-            <h2 class="text-base font-bold text-slate-900">AI Recommendations</h2>
-            <p id="ai-meta-text" class="text-xs text-slate-500">Personalized Year 4 diagnostic feedback</p>
-          </div>
-        </div>
-        <div class="flex items-center gap-2 self-start sm:self-center">
-          <button id="send-ai-ntfy-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition-colors disabled:opacity-60">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
-            </svg>
-            Send AI Summary to ntfy
-          </button>
-          <button id="close-ai-card-btn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors" aria-label="Close AI recommendations">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
+            <h2 class="text-base font-bold text-slate-900">Learning Summary</h2>
+          <p id="ai-meta-text" class="text-xs text-slate-500">Personalized diagnostic feedback &amp; next steps</p>
         </div>
       </div>
-      <div id="ai-recommendations-content" class="p-5 sm:p-6 space-y-4 text-sm text-slate-700 leading-relaxed">
-        <!-- Populated by JavaScript -->
-      </div>
-    </section>
-
-  </main>
-
-  <!-- Sticky Bottom Action Bar -->
-  <div class="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur border-t border-slate-200 shadow-lg z-30">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col sm:flex-row items-center justify-between gap-3">
-      <div class="flex items-center gap-3 text-xs sm:text-sm text-slate-600">
-        <span id="bottom-summary-text" class="font-medium text-slate-800">0 of 0 completed</span>
-        <span class="hidden sm:inline text-slate-300">|</span>
-        <span id="bottom-needs-work-text" class="text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full font-medium border border-amber-200">0 need work</span>
-      </div>
-      <div class="flex items-center gap-2 w-full sm:w-auto flex-wrap sm:flex-nowrap">
-        <button id="copy-report-btn" type="button" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <div class="flex items-center gap-2 self-start sm:self-center flex-wrap">
+        <button id="copy-ai-report-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition-colors disabled:opacity-60">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
           </svg>
-          Copy Report
+          <span id="copy-ai-report-text">Copy Summary</span>
         </button>
-        <button id="analyze-ai-btn" type="button" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-violet-600 hover:bg-violet-700 text-white shadow-sm transition-all disabled:opacity-60 disabled:cursor-not-allowed">
+        <button id="close-ai-card-btn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors" aria-label="Close learning summary">
           <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
-          <span id="analyze-ai-btn-text">Analyze with AI</span>
-        </button>
-        <button id="send-ntfy-btn" type="button" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition-all disabled:opacity-60 disabled:cursor-not-allowed">
-          <svg id="send-btn-icon" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
-          </svg>
-          <span id="send-btn-text">Send to ntfy</span>
         </button>
       </div>
     </div>
-  </div>
+    <div id="ai-recommendations-content" class="p-5 sm:p-6 space-y-4 text-sm text-slate-700 leading-relaxed">
+      <!-- Populated by JavaScript -->
+    </div>
+  </section>
 
-  <!-- Confirmation Modal (replaces native confirm()) -->
+</main>
+
+<!-- Sticky Bottom Action Bar -->
+<div class="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur border-t border-slate-200 shadow-lg z-30">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-end gap-2">
+    <div class="flex items-center gap-2 w-full sm:w-auto flex-wrap sm:flex-nowrap">
+      <button id="copy-report-btn" type="button" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+        </svg>
+        Copy Report
+      </button>
+      <button id="analyze-ai-btn" type="button" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-violet-600 hover:bg-violet-700 text-white shadow-sm transition-all disabled:opacity-60 disabled:cursor-not-allowed">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+        </svg>
+        <span id="analyze-ai-btn-text">Generate Summary</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirmation Modal (replaces native confirm()) -->
   <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl shadow-xl max-w-sm w-full p-6 border border-slate-200">
       <h3 class="text-base font-bold text-slate-900">Clear all progress?</h3>
-      <p class="text-sm text-slate-600 mt-1.5">This will uncheck every item across all levels. Your ntfy settings and student name will be kept.</p>
+      <p class="text-sm text-slate-600 mt-1.5">This will uncheck every item across all levels. Your service settings and student name will be kept.</p>
       <div class="flex items-center justify-end gap-2 mt-5">
         <button id="cancel-reset-btn" type="button" class="px-4 py-2 rounded-lg text-sm font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors">Cancel</button>
         <button id="confirm-reset-btn" type="button" class="px-4 py-2 rounded-lg text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white transition-colors">Yes, Clear All</button>
@@ -365,24 +319,18 @@
   </div>
 
   <script>
-    // =========================================================================
-    // CONFIGURATION (Optional Hardcoded Defaults)
-    // You can paste your defaults here instead of typing them in the UI.
-    // WARNING: If you publish index.html to a PUBLIC GitHub Pages repo,
-    // anyone can view this source code and steal/revoke hardcoded API keys!
-    // =========================================================================
-    const DEFAULT_AI_PROVIDER = 'openrouter'; // 'openrouter' | 'gemini' | 'openai'
-   const DEFAULT_AI_API_KEY = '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'; // OpenRouter key here (WARNING: do not commit to a public GitHub Pages repo!)
-const DEFAULT_AI_MODEL = 'openrouter/free'; // Any OpenRouter model ID (e.g. 'google/gemini-2.5-flash', 'anthropic/claude-3.5-haiku')
-    const DEFAULT_NTFY_TOPIC = 'year4'; // e.g., 'eddie-yr4-maths-8x9k'
-    const DEFAULT_NTFY_SERVER = 'https://ntfy.sh'; // Leave as default unless self-hosting ntfy
+  // =========================================================================
+  // CONFIGURATION (Hardcoded Defaults)
+  // =========================================================================
+  const DEFAULT_AI_PROVIDER = 'openrouter'; // 'openrouter' | 'gemini' | 'openai'
+  const DEFAULT_AI_API_KEY = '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'; // OpenRouter key here
+  const DEFAULT_AI_MODEL = 'openrouter/free'; // Any OpenRouter model ID
 
-    // =========================================================================
-    // Curriculum Data (Foundation Level A through Level 4)
-    // Carefully broken down into clear, individual competency items.
-    // Note: The duplicate Foundation paragraph in the source text is included once.
-    // =========================================================================
-    const CURRICULUM_DATA = [
+  // =========================================================================
+  // Curriculum Data (Foundation Level A through Level 6)
+  // Note: Level 5 & Level 6 use neutral visible titles so students aren't psyched out.
+  // =========================================================================
+  const CURRICULUM_DATA = [
       {
         id: 'found-a',
         title: 'Foundation Level A',
@@ -535,10 +483,67 @@ const DEFAULT_AI_MODEL = 'openrouter/free'; // Any OpenRouter model ID (e.g. 'go
           { id: 'l4-16', text: 'Create many-to-one data displays, assess display suitability, and discuss distribution shape and variation.' },
           { id: 'l4-17', text: 'Use surveys and digital tools to generate categorical or discrete numerical data and communicate findings in context.' },
           { id: 'l4-18', text: 'Order events/outcomes in terms of likelihood and identify independent vs. dependent events.' },
-          { id: 'l4-19', text: 'Conduct repeated chance experiments and describe the variation in results.' }
-        ]
-      }
-    ];
+        { id: 'l4-19', text: 'Conduct repeated chance experiments and describe the variation in results.' }
+      ]
+    },
+    {
+      id: 'level-5',
+      title: 'Next Steps — Part A',
+      level: 'Level 5',
+      subtitle: 'Extending decimals, fractions, percentages, angles, and data investigations',
+      isTarget: false,
+      items: [
+        { id: 'l5-1', text: 'Use place value to write and order decimals including decimals greater than one.' },
+        { id: 'l5-2', text: 'Express natural numbers as products of factors and identify multiples and divisors.' },
+        { id: 'l5-3', text: 'Order and represent, add and subtract fractions with the same or related denominators.' },
+        { id: 'l5-4', text: 'Represent common percentages and connect them to their fraction and decimal equivalents.' },
+        { id: 'l5-5', text: 'Use proficiency with multiplication facts and efficient mental and written strategies to multiply large numbers by one- and two-digit numbers and divide by one-digit numbers.' },
+        { id: 'l5-6', text: 'Check the reasonableness of calculations using estimation.' },
+        { id: 'l5-7', text: 'Use mathematical modelling to solve financial and other practical problems, formulating and solving problems, choosing arithmetic operations and interpreting results in context.' },
+        { id: 'l5-8', text: 'Apply properties of numbers and operations to find unknown values in numerical equations involving multiplication and division.' },
+        { id: 'l5-9', text: 'Design and use algorithms to identify and explain patterns in the factors and multiples of numbers.' },
+        { id: 'l5-10', text: 'Choose and use appropriate metric units to measure length, mass and capacity, and solve problems involving perimeter and area.' },
+        { id: 'l5-11', text: 'Convert between 12- and 24-hour time.' },
+        { id: 'l5-12', text: 'Estimate, construct and measure angles in degrees.' },
+        { id: 'l5-13', text: 'Connect objects to their two-dimensional nets.' },
+        { id: 'l5-14', text: 'Use grid coordinates to locate and move positions.' },
+        { id: 'l5-15', text: 'Perform and describe the results of transformations and identify any symmetries.' },
+        { id: 'l5-16', text: 'Plan and conduct statistical investigations collecting nominal and ordinal categorical and discrete numerical data (with and without digital tools).' },
+        { id: 'l5-17', text: 'Identify the mode and interpret the shape of distributions of data in context.' },
+        { id: 'l5-18', text: 'Interpret and compare data represented in line graphs.' },
+        { id: 'l5-19', text: 'Conduct repeated chance experiments, list possible outcomes, estimate likelihoods and compare those with and without equally likely outcomes.' }
+      ]
+    },
+    {
+      id: 'level-6',
+      title: 'Next Steps — Part B',
+      level: 'Level 6',
+      subtitle: 'Integers, Cartesian plane, growing patterns, timetables, and probability',
+      isTarget: false,
+      items: [
+        { id: 'l6-1', text: 'Use integers to represent points on a number line and on the Cartesian plane.' },
+        { id: 'l6-2', text: 'Solve problems using the properties of prime, composite, square and triangular numbers.' },
+        { id: 'l6-3', text: 'Order common fractions, giving reasons, and add and subtract fractions with related denominators.' },
+        { id: 'l6-4', text: 'Use all 4 operations with decimals and connect decimal representations of measurements to the metric system.' },
+        { id: 'l6-5', text: 'Solve problems involving finding a fraction, decimal or percentage of a quantity and use estimation for approximate solutions involving rational numbers and percentages.' },
+        { id: 'l6-6', text: 'Use mathematical modelling to solve financial and other practical problems involving percentages and rational numbers, justifying choices.' },
+        { id: 'l6-7', text: 'Find unknown values in numerical equations involving combinations of arithmetic operations.' },
+        { id: 'l6-8', text: 'Identify and explain rules used to create growing patterns.' },
+        { id: 'l6-9', text: 'Design and use algorithms to generate sets of numbers using a rule.' },
+        { id: 'l6-10', text: 'Interpret and use timetables, and measure, calculate and compare elapsed time.' },
+        { id: 'l6-11', text: 'Convert between common units of length, mass and capacity.' },
+        { id: 'l6-12', text: 'Use the formula for the area of a rectangle and angle properties to solve problems.' },
+        { id: 'l6-13', text: 'Identify the parallel cross-section for right prisms.' },
+        { id: 'l6-14', text: 'Create tessellating patterns using combinations of transformations.' },
+        { id: 'l6-15', text: 'Locate an ordered pair in any one of the 4 quadrants on the Cartesian plane.' },
+        { id: 'l6-16', text: 'Compare distributions of discrete and continuous numerical and ordinal categorical data sets using digital tools.' },
+        { id: 'l6-17', text: 'Critique arguments presented in the media based on statistics.' },
+        { id: 'l6-18', text: 'Assign probabilities using common fractions, decimals and percentages.' },
+        { id: 'l6-19', text: 'Conduct simulations using digital tools to generate and record outcomes from many trials of a chance experiment.' },
+        { id: 'l6-20', text: 'Compare observed frequencies to expected frequencies of outcomes of chance experiments.' }
+      ]
+    }
+  ];
 
     // =========================================================================
     // Storage Keys & App State
@@ -566,9 +571,6 @@ const DEFAULT_AI_MODEL = 'openrouter/free'; // Any OpenRouter model ID (e.g. 'go
       // Load saved settings (fall back to hardcoded DEFAULT_* constants if not set)
       try {
         const savedSettings = JSON.parse(localStorage.getItem(STORAGE_KEY_SETTINGS) || '{}');
-        document.getElementById('ntfy-topic').value = savedSettings.topic ?? DEFAULT_NTFY_TOPIC;
-        document.getElementById('ntfy-server').value = savedSettings.server ?? DEFAULT_NTFY_SERVER;
-        if (savedSettings.ntfyToken) document.getElementById('ntfy-token').value = savedSettings.ntfyToken;
         if (savedSettings.studentName) document.getElementById('student-name').value = savedSettings.studentName;
         document.getElementById('ai-provider').value = savedSettings.aiProvider ?? DEFAULT_AI_PROVIDER;
         document.getElementById('ai-api-key').value = savedSettings.aiApiKey ?? DEFAULT_AI_API_KEY;
@@ -584,7 +586,6 @@ const DEFAULT_AI_MODEL = 'openrouter/free'; // Any OpenRouter model ID (e.g. 'go
       dateInput.value = today;
 
       syncAiProviderUI();
-      updateNtfyDot();
       updateAiDot();
       renderLevels();
       updateProgressUI();
@@ -605,9 +606,6 @@ const DEFAULT_AI_MODEL = 'openrouter/free'; // Any OpenRouter model ID (e.g. 'go
     function saveSettings() {
       try {
         const settings = {
-          topic: document.getElementById('ntfy-topic').value.trim(),
-          server: document.getElementById('ntfy-server').value.trim() || 'https://ntfy.sh',
-          ntfyToken: document.getElementById('ntfy-token').value.trim(),
           studentName: document.getElementById('student-name').value.trim(),
           aiProvider: document.getElementById('ai-provider').value,
           aiApiKey: document.getElementById('ai-api-key').value.trim(),
@@ -615,7 +613,6 @@ const DEFAULT_AI_MODEL = 'openrouter/free'; // Any OpenRouter model ID (e.g. 'go
           aiBaseUrl: document.getElementById('ai-base-url').value.trim()
         };
         localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(settings));
-        updateNtfyDot();
         updateAiDot();
 
         const badge = document.getElementById('settings-saved-badge');
@@ -623,18 +620,6 @@ const DEFAULT_AI_MODEL = 'openrouter/free'; // Any OpenRouter model ID (e.g. 'go
         setTimeout(() => badge.classList.add('hidden'), 1800);
       } catch (e) {
         console.warn('Failed to save settings:', e);
-      }
-    }
-
-    function updateNtfyDot() {
-      const topic = document.getElementById('ntfy-topic').value.trim();
-      const dot = document.getElementById('ntfy-status-dot');
-      if (topic) {
-        dot.classList.remove('bg-amber-400');
-        dot.classList.add('bg-emerald-500');
-      } else {
-        dot.classList.remove('bg-emerald-500');
-        dot.classList.add('bg-amber-400');
       }
     }
 
@@ -667,36 +652,6 @@ const DEFAULT_AI_MODEL = 'openrouter/free'; // Any OpenRouter model ID (e.g. 'go
         apiKeyInput.placeholder = 'sk-or-v1-...';
         modelInput.placeholder = 'openai/gpt-4o-mini';
         customUrlWrap.classList.remove('hidden');
-      }
-    }
-
-    function saveSettings() {
-      try {
-        const settings = {
-          topic: document.getElementById('ntfy-topic').value.trim(),
-          server: document.getElementById('ntfy-server').value.trim() || 'https://ntfy.sh',
-          studentName: document.getElementById('student-name').value.trim()
-        };
-        localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(settings));
-        updateNtfyDot();
-
-        const badge = document.getElementById('settings-saved-badge');
-        badge.classList.remove('hidden');
-        setTimeout(() => badge.classList.add('hidden'), 1800);
-      } catch (e) {
-        console.warn('Failed to save settings:', e);
-      }
-    }
-
-    function updateNtfyDot() {
-      const topic = document.getElementById('ntfy-topic').value.trim();
-      const dot = document.getElementById('ntfy-status-dot');
-      if (topic) {
-        dot.classList.remove('bg-amber-400');
-        dot.classList.add('bg-emerald-500');
-      } else {
-        dot.classList.remove('bg-emerald-500');
-        dot.classList.add('bg-amber-400');
       }
     }
 
@@ -860,14 +815,13 @@ const DEFAULT_AI_MODEL = 'openrouter/free'; // Any OpenRouter model ID (e.g. 'go
       document.getElementById('overall-bar').style.width = `${overallPct}%`;
 
       document.getElementById('level4-percent').textContent = `${l4Pct}%`;
-      document.getElementById('level4-count-text').textContent = `${l4Completed} / ${l4Total} skills`;
-      document.getElementById('level4-bar').style.width = `${l4Pct}%`;
+    document.getElementById('level4-count-text').textContent = `${l4Completed} / ${l4Total} skills`;
+    document.getElementById('level4-bar').style.width = `${l4Pct}%`;
+  }
 
-      document.getElementById('bottom-summary-text').textContent = `${completed} of ${total} completed (${overallPct}%)`;
-      document.getElementById('bottom-needs-work-text').textContent = `${needsWork} need work`;
-    }
-
-    // =========================================================================
+  // =========================================================================
+  // Generate Plain-Text Summary Report
+  // =========================================================================
     // Generate Plain-Text Summary Report
     // =========================================================================
     function generateReportText() {
@@ -939,105 +893,42 @@ const DEFAULT_AI_MODEL = 'openrouter/free'; // Any OpenRouter model ID (e.g. 'go
     }
 
     // =========================================================================
-    // Send Report via ntfy.sh
-    // =========================================================================
-    async function sendToNtfy(customBody = null, customTitle = null) {
-      const topic = document.getElementById('ntfy-topic').value.trim();
-      const serverInput = document.getElementById('ntfy-server').value.trim() || 'https://ntfy.sh';
-      const token = document.getElementById('ntfy-token').value.trim();
-      const serverUrl = serverInput.replace(/\/+$/, '');
-
-      if (!topic) {
-        showToast('Please enter your ntfy topic name in Settings first.', 'error');
-        document.getElementById('settings-panel').classList.remove('hidden');
-        document.getElementById('ntfy-topic').focus();
-        return;
-      }
-
-      const sendBtn = document.getElementById('send-ntfy-btn');
-      const sendBtnText = document.getElementById('send-btn-text');
-      const headerSendBtn = document.getElementById('header-send-btn');
-      const sendAiBtn = document.getElementById('send-ai-ntfy-btn');
-
-      const originalText = sendBtnText.textContent;
-      sendBtn.disabled = true;
-      headerSendBtn.disabled = true;
-      if (sendAiBtn) sendAiBtn.disabled = true;
-      sendBtnText.textContent = 'Sending...';
-
-      const studentName = document.getElementById('student-name').value.trim();
-      const title = customTitle || (studentName
-        ? `Year 4 Maths Checklist: ${studentName}`
-        : 'Year 4 Maths Checklist Results');
-
-      const reportBody = customBody || generateReportText();
-
-      const headers = {
-        'Title': title,
-        'Tags': customBody ? 'sparkles,memo' : 'white_check_mark,memo'
-      };
-      if (token) {
-        headers['Authorization'] = `Bearer ${token}`;
-      }
-
-      try {
-        const response = await fetch(`${serverUrl}/${encodeURIComponent(topic)}`, {
-          method: 'POST',
-          headers,
-          body: reportBody
-        });
-
-        if (!response.ok) {
-          throw new Error(`Server responded with ${response.status}`);
-        }
-
-        showToast(`Sent to ntfy topic "${topic}"!`, 'success');
-      } catch (err) {
-        console.error('ntfy send error:', err);
-        showToast(`Failed to send via ntfy (${err.message}). You can use "Copy Report" as a backup.`, 'error');
-      } finally {
-        sendBtn.disabled = false;
-        headerSendBtn.disabled = false;
-        if (sendAiBtn) sendAiBtn.disabled = false;
-        sendBtnText.textContent = originalText;
-      }
-    }
-
-    // =========================================================================
     // Analyze Checklist with AI (Gemini / OpenAI / OpenRouter)
-    // =========================================================================
-    function buildAiPrompt() {
-      const studentName = document.getElementById('student-name').value.trim() || 'the student';
-      const completedByLevel = [];
-      const needsWorkByLevel = [];
+  // =========================================================================
+  function buildAiPrompt() {
+    const studentName = document.getElementById('student-name').value.trim() || 'the student';
+    const completedByLevel = [];
+    const needsWorkByLevel = [];
 
-      CURRICULUM_DATA.forEach(level => {
-        const done = level.items.filter(i => !!checkedItems[i.id]).map(i => i.text);
-        const todo = level.items.filter(i => !checkedItems[i.id]).map(i => i.text);
-        if (done.length > 0) completedByLevel.push(`${level.title} (${done.length}/${level.items.length}):\n- ${done.join('\n- ')}`);
-        if (todo.length > 0) needsWorkByLevel.push(`${level.title} (${todo.length}/${level.items.length} remaining):\n- ${todo.join('\n- ')}`);
-      });
+    CURRICULUM_DATA.forEach(level => {
+      const internalLabel = level.level ? `${level.level} (displayed in UI as "${level.title}")` : level.title;
+      const done = level.items.filter(i => !!checkedItems[i.id]).map(i => i.text);
+      const todo = level.items.filter(i => !checkedItems[i.id]).map(i => i.text);
+      if (done.length > 0) completedByLevel.push(`${internalLabel} (${done.length}/${level.items.length}):\n- ${done.join('\n- ')}`);
+      if (todo.length > 0) needsWorkByLevel.push(`${internalLabel} (${todo.length}/${level.items.length} remaining):\n- ${todo.join('\n- ')}`);
+    });
 
-      return `You are an experienced Australian primary school maths teacher reviewing the end-of-Year-4 curriculum checklist (Foundation Level A through Level 4) for ${studentName}.
+    return `You are an experienced Australian primary school maths teacher reviewing the mathematics curriculum checklist for ${studentName}, who has JUST FINISHED Year 4.
+The checklist includes Foundation Level A through Level 4, as well as Level 5 and Level 6 (which are shown to the student neutrally as "Next Steps — Part A" and "Next Steps — Part B" so they aren't intimidated).
 
 COMPLETED SKILLS:
 ${completedByLevel.length ? completedByLevel.join('\n\n') : 'None checked yet.'}
 
-NEEDS WORK (NOT YET CHECKED):
+NOT YET CHECKED:
 ${needsWorkByLevel.length ? needsWorkByLevel.join('\n\n') : 'All skills are checked off!'}
 
-Please provide clear, concise, practical diagnostic feedback structured into these exact 3 sections using plain text headings:
-1. PRIORITY AREAS TO WORK ON
-Highlight the most important Level 4 gaps first, and flag any earlier foundational gaps (Foundation Level A to Level 3) that act as prerequisites.
+Please provide clear, concise, encouraging diagnostic feedback structured into these exact 3 sections using plain text headings:
+1. PRIORITY AREAS TO WORK ON (FOUNDATION–LEVEL 4)
+Prioritize any gaps in Foundation Level A through Level 4 first, highlighting which prerequisite skills are most important to solidify now that they have just finished Year 4.
 
-2. SUGGESTED PRACTICAL ACTIVITIES & NEXT STEPS
-Give concrete, hands-on, everyday activities or short practice ideas (2-3 minutes to 15 minutes) to target the top gaps.
+2. WHERE THEY ARE HEADING NEXT (LEVEL 5 & LEVEL 6 ROADMAP)
+Briefly highlight the key Level 5 and Level 6 concepts they are heading into next as an encouraging, approachable roadmap—plus give 2-3 simple, practical everyday activities to build confidence without sounding intimidating.
 
 3. STRENGTHS SUMMARY
 Briefly celebrate what ${studentName} has already mastered.
 
-Keep the response encouraging, easy for a parent or teacher to read, and concise (under 400 words). Do not use markdown tables.`;
-    }
+Keep the response warm, practical, easy for a parent or teacher to read, and concise (under 450 words). Do not use markdown tables.`;
+  }
 
     function escapeHtml(str) {
       return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -1097,7 +988,7 @@ Keep the response encouraging, easy for a parent or teacher to read, and concise
       const customBaseUrl = document.getElementById('ai-base-url').value.trim();
 
       if (!apiKey) {
-        showToast('Please enter your AI API key in AI & ntfy Settings first.', 'error');
+        showToast('Please enter an API key in Settings.', 'error');
         document.getElementById('settings-panel').classList.remove('hidden');
         document.getElementById('ai-api-key').focus();
         return;
@@ -1106,7 +997,7 @@ Keep the response encouraging, easy for a parent or teacher to read, and concise
       // Check if checklist is completely empty
       const totalChecked = Object.values(checkedItems).filter(Boolean).length;
       if (totalChecked === 0) {
-        showToast('Please check off at least one skill (or review the checklist) before analyzing.', 'info');
+        showToast('Please check off at least one skill (or review the checklist) before generating a summary.', 'info');
       }
 
       const btn = document.getElementById('analyze-ai-btn');
@@ -1116,7 +1007,7 @@ Keep the response encouraging, easy for a parent or teacher to read, and concise
       const metaEl = document.getElementById('ai-meta-text');
 
       btn.disabled = true;
-      btnText.textContent = 'Analyzing...';
+      btnText.textContent = 'Generating...';
       card.classList.remove('hidden');
       contentEl.innerHTML = `
         <div class="flex items-center gap-3 py-4 text-violet-700">
@@ -1124,7 +1015,7 @@ Keep the response encouraging, easy for a parent or teacher to read, and concise
             <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
             <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
           </svg>
-          <span class="text-sm font-medium">Generating personalized recommendations...</span>
+          <span class="text-sm font-medium">Generating summary...</span>
         </div>
       `;
       card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -1164,9 +1055,9 @@ Keep the response encouraging, easy for a parent or teacher to read, and concise
             'Authorization': `Bearer ${apiKey}`
           };
           // Include recommended OpenRouter headers when calling OpenRouter
-          if (!isOpenAI) {
-            headers['HTTP-Referer'] = window.location.href;
-            headers['X-Title'] = 'Year 4 Maths Curriculum Checklist';
+          if (url.includes('openrouter.ai')) {
+            headers['HTTP-Referer'] = window.location.origin || 'https://github.com';
+            headers['X-Title'] = 'Mathematics Curriculum Checklist';
           }
 
           const res = await fetch(url, {
@@ -1188,29 +1079,30 @@ Keep the response encouraging, easy for a parent or teacher to read, and concise
         }
 
         if (!responseText.trim()) {
-          throw new Error('The AI provider returned an empty response.');
+          throw new Error('No response content returned.');
         }
 
         lastAiSummary = responseText.trim();
-        metaEl.textContent = `Generated using ${provider === 'gemini' ? 'Google Gemini' : (provider === 'openai' ? 'OpenAI' : 'Custom OpenAI-compatible')} (${modelUsed})`;
         contentEl.innerHTML = formatAiTextToHtml(lastAiSummary);
-        showToast('AI recommendations ready!', 'success');
+        metaEl.textContent = `Model: ${modelUsed} • ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
+        showToast('Learning summary generated!', 'success');
       } catch (err) {
-        console.error('AI analysis error:', err);
+        console.error('Summary generation error:', err);
         contentEl.innerHTML = `
-          <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm">
-            <p class="font-semibold">Could not generate AI recommendations</p>
-            <p class="text-xs mt-1 text-rose-700">${escapeHtml(err.message || 'Check your API key, model name, or network/CORS settings.')}</p>
+          <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm space-y-1">
+            <p class="font-semibold">Could not generate summary</p>
+            <p class="text-xs">${escapeHtml(err.message || 'Check your API key, model name, or network connection and try again.')}</p>
           </div>
         `;
-        showToast(`AI Error: ${err.message}`, 'error');
+        showToast(`Summary error: ${err.message}`, 'error');
       } finally {
         btn.disabled = false;
-        btnText.textContent = 'Analyze with AI';
+        btnText.textContent = 'Generate Summary';
       }
     }
 
     // =========================================================================
+    // Copy AI Report to Clipboard
     // Copy Report to Clipboard (iFrame-safe fallback)
     // =========================================================================
     function copyReportToClipboard() {
@@ -1270,7 +1162,7 @@ Keep the response encouraging, easy for a parent or teacher to read, and concise
       });
 
       // Persist inputs
-      ['ntfy-topic', 'ntfy-server', 'ntfy-token', 'student-name', 'ai-api-key', 'ai-model', 'ai-base-url'].forEach(id => {
+      ['student-name', 'ai-api-key', 'ai-model', 'ai-base-url'].forEach(id => {
         document.getElementById(id).addEventListener('input', saveSettings);
       });
 
@@ -1295,24 +1187,45 @@ Keep the response encouraging, easy for a parent or teacher to read, and concise
         }
       });
 
-      // AI Analyze & AI card buttons
+      // Summary buttons & filter/modal controls
       document.getElementById('analyze-ai-btn').addEventListener('click', analyzeWithAI);
+      document.getElementById('copy-ai-report-btn').addEventListener('click', copyAiReportToClipboard);
       document.getElementById('close-ai-card-btn').addEventListener('click', () => {
         document.getElementById('ai-recommendations-card').classList.add('hidden');
       });
-      document.getElementById('send-ai-ntfy-btn').addEventListener('click', () => {
-        if (!lastAiSummary) {
-          showToast('Generate AI recommendations first before sending.', 'info');
-          return;
-        }
-        const studentName = document.getElementById('student-name').value.trim();
-        const title = studentName ? `AI Maths Summary: ${studentName}` : 'AI Year 4 Maths Summary';
-        sendToNtfy(lastAiSummary, title);
+      document.getElementById('copy-report-btn').addEventListener('click', copyReportToClipboard);
+
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.dataset.filter;
+          document.querySelectorAll('.filter-btn').forEach(b => {
+            if (b === btn) {
+              b.className = 'filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-slate-900 shadow-sm';
+            } else {
+              b.className = 'filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-600 hover:text-slate-900';
+            }
+          });
+          renderLevels();
+        });
       });
 
-      // Send buttons
-      document.getElementById('send-ntfy-btn').addEventListener('click', () => sendToNtfy());
-      document.getElementById('header-send-btn').addEventListener('click', () => sendToNtfy());
+      document.getElementById('expand-all-btn').addEventListener('click', () => {
+        CURRICULUM_DATA.forEach(l => { expandedLevels[l.id] = true; });
+        renderLevels();
+      });
+
+      document.getElementById('collapse-all-btn').addEventListener('click', () => {
+        expandedLevels = {};
+        renderLevels();
+      });
+
+      const confirmModal = document.getElementById('confirm-modal');
+      document.getElementById('reset-progress-btn').addEventListener('click', () => {
+        confirmModal.classList.remove('hidden');
+      });
+      document.getElementById('cancel-reset-btn').addEventListener('click', () => {
+        confirmModal.classList.add('hidden');
+      });
       document.getElementById('confirm-reset-btn').addEventListener('click', () => {
         checkedItems = {};
         saveChecks();
