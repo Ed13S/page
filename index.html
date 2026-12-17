@@ -69,12 +69,12 @@
           </div>
           <div>
             <div class="flex items-center gap-2 flex-wrap">
-              <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">Mathematics Curriculum Checklist</h1>
+              <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">Maths Skills Checklist</h1>
               <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-800">
-                End of Year 4
+                Finished Year 4
               </span>
             </div>
-            <p class="text-xs sm:text-sm text-slate-500">Foundation Level A through Level 4 Achievement Standards</p>
+            <p class="text-xs sm:text-sm text-slate-500">Everyday maths skills from Level 2 through Year 4, plus gentle next steps</p>
           </div>
         </div>
 
@@ -97,7 +97,7 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <h2 class="text-sm font-semibold text-slate-800">Summary Service Settings</h2>
-              <p class="text-xs text-slate-500">All keys and settings are stored <span class="font-semibold text-slate-700">only in your browser's localStorage</span> — nothing is ever sent to GitHub or any third-party server.</p>
+              <p class="text-xs text-slate-500">Keys and settings stay <span class="font-semibold text-slate-700">only in this browser's localStorage</span> — nothing is uploaded to GitHub or any other site.</p>
             </div>
             <span id="settings-saved-badge" class="hidden text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-1 rounded-md self-start sm:self-center">Saved locally</span>
           </div>
@@ -320,229 +320,135 @@
 
   <script>
   // =========================================================================
-  // CONFIGURATION (Hardcoded Defaults)
-  // =========================================================================
-  const DEFAULT_AI_PROVIDER = 'openrouter'; // 'openrouter' | 'gemini' | 'openai'
-  const DEFAULT_AI_API_KEY = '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'; // OpenRouter key here
-  const DEFAULT_AI_MODEL = 'openrouter/free'; // Any OpenRouter model ID
-  const DEFAULT_NTFY_TOPIC = 'year4'; // Preserved configuration constant
-  const DEFAULT_NTFY_SERVER = 'https://ntfy.sh'; // Preserved configuration constant
-
-  // =========================================================================
-  // Curriculum Data (Foundation Level A through Level 6)
-  // Note: Level 5 & Level 6 use neutral visible titles so students aren't psyched out.
+  // Curriculum Data (Level 2 through Level 6)
+  // Note: Foundation levels are removed so the checklist starts at Level 2,
+  // and Level 5 & Level 6 use neutral visible titles so students aren't psyched out.
   // =========================================================================
   const CURRICULUM_DATA = [
       {
-        id: 'found-a',
-        title: 'Foundation Level A',
-        subtitle: 'Early participation and sensory-based experiences',
-        isTarget: false,
-        items: [
-          { id: 'fa-1', text: 'Participate in and respond to structured counting, sharing, adding, and taking away experiences in practical situations.' },
-          { id: 'fa-2', text: 'Respond to cause-and-effect experiences.' },
-          { id: 'fa-3', text: 'Participate in and respond to measurement activities during structured routine and non-routine school events.' },
-          { id: 'fa-4', text: 'Observe and experience shapes and objects and respond to sorting and naming them.' },
-          { id: 'fa-5', text: 'Respond when body position changes and when moving to a different environment.' }
-        ]
-      },
-      {
-        id: 'found-b',
-        title: 'Foundation Level B',
-        subtitle: 'Direct comparison and early quantity awareness',
-        isTarget: false,
-        items: [
-          { id: 'fb-1', text: 'Identify "one" object and "more" objects, and recognise one or more number names.' },
-          { id: 'fb-2', text: 'Demonstrate awareness of quantity using direct comparison to determine "more" and "different" in practical situations (partitioning, combining, sharing, adding, taking away).' },
-          { id: 'fb-3', text: 'Initiate cause-and-effect experiences.' },
-          { id: 'fb-4', text: 'Identify familiar objects as "big" or "little" using direct comparison in practical situations.' },
-          { id: 'fb-5', text: 'Show anticipation in response to routine events when transitioning between experiences.' },
-          { id: 'fb-6', text: 'Investigate attributes of shapes and objects and use direct comparison to determine "big" or "little".' },
-          { id: 'fb-7', text: 'Locate objects or people in a familiar environment.' }
-        ]
-      },
-      {
-        id: 'found-c',
-        title: 'Foundation Level C',
-        subtitle: 'Quantifying to 5, simple patterns, and single-attribute sorting',
-        isTarget: false,
-        items: [
-          { id: 'fc-1', text: 'Recognise and name groups of at least 5.' },
-          { id: 'fc-2', text: 'Use counting strategies to quantify collections to at least 5 and subitise to 3.' },
-          { id: 'fc-3', text: 'Compare collections to identify "more" and "less".' },
-          { id: 'fc-4', text: 'Communicate number names from zero to at least 5 using stable number order.' },
-          { id: 'fc-5', text: 'Partition and combine collections up to 5 in different ways.' },
-          { id: 'fc-6', text: 'Represent practical situations involving quantifying, adding/taking away one (up to 5), and equal sharing.' },
-          { id: 'fc-7', text: 'Copy simple repeating patterns.' },
-          { id: 'fc-8', text: 'Identify attributes of mass, capacity, and length using direct comparison in practical situations.' },
-          { id: 'fc-9', text: 'Connect familiar events to times of the day.' },
-          { id: 'fc-10', text: 'Name, match, and sort familiar shapes and objects based on a single attribute.' },
-          { id: 'fc-11', text: 'Describe the location of an object or person in a familiar environment and follow simple movement instructions.' },
-          { id: 'fc-12', text: 'Compare data collected in response to questions in familiar contexts.' }
-        ]
-      },
-      {
-        id: 'found-d',
-        title: 'Foundation Level D',
-        subtitle: 'Quantifying to 10, continuing patterns, and sorting data',
-        isTarget: false,
-        items: [
-          { id: 'fd-1', text: 'Connect number names, numerals, and position in the sequence from zero to at least 10.' },
-          { id: 'fd-2', text: 'Use counting strategies to quantify collections to at least 10 and subitise to 4.' },
-          { id: 'fd-3', text: 'Compare the size of collections to at least 10.' },
-          { id: 'fd-4', text: 'Partition and combine collections up to 10 in different ways.' },
-          { id: 'fd-5', text: 'Represent practical situations involving quantifying, equal sharing between 2, and adding/taking away one up to 10.' },
-          { id: 'fd-6', text: 'Copy and continue simple repeating patterns.' },
-          { id: 'fd-7', text: 'Identify attributes of mass, capacity, length, and duration using direct comparison in practical situations.' },
-          { id: 'fd-8', text: 'Order and connect familiar events to times of the day.' },
-          { id: 'fd-9', text: 'Name, create, and sort familiar shapes and objects into like groups and identify familiar shapes in the environment.' },
-          { id: 'fd-10', text: 'Describe the position and location of objects or people in relation to themselves in a familiar space.' },
-          { id: 'fd-11', text: 'Sort and compare data collected in response to questions in familiar contexts.' }
-        ]
-      },
-      {
-        id: 'found',
-        title: 'Foundation',
-        subtitle: 'Numbers to 20, simple money situations, and reasoning with shapes',
-        isTarget: false,
-        items: [
-          { id: 'f-1', text: 'Connect number names, numerals, and position in the sequence from zero to at least 20.' },
-          { id: 'f-2', text: 'Use subitising and counting strategies to quantify collections.' },
-          { id: 'f-3', text: 'Compare the size of collections to at least 20.' },
-          { id: 'f-4', text: 'Partition and combine collections up to 10 in different ways, representing these with numbers.' },
-          { id: 'f-5', text: 'Represent practical situations (including simple financial situations with money) involving quantifying, equal sharing, adding to, and taking away up to 10.' },
-          { id: 'f-6', text: 'Represent, continue, and create simple repeating patterns.' },
-          { id: 'f-7', text: 'Identify mass, capacity, length, and duration, and use direct comparison strategies to compare objects and events.' },
-          { id: 'f-8', text: 'Sequence and connect familiar events to the time of day.' },
-          { id: 'f-9', text: 'Name, create, and sort familiar shapes and give reasoning.' },
-          { id: 'f-10', text: 'Describe the position and location of themselves and objects in relation to other objects and people in a familiar space.' },
-          { id: 'f-11', text: 'Collect, sort, and compare data in response to questions in familiar contexts.' }
-        ]
-      },
-      {
         id: 'level-2',
         title: 'Level 2',
-        subtitle: 'Place value to 1000, fractions, informal units, and time',
+        subtitle: 'Numbers to 1000, halves and quarters, measuring, and telling time',
         isTarget: false,
         items: [
-          { id: 'l2-1', text: 'Order and represent numbers to at least 1000.' },
-          { id: 'l2-2', text: 'Apply place value to partition, rearrange, rename, and regroup two- and three-digit numbers for calculations.' },
-          { id: 'l2-3', text: 'Use mathematical modelling to solve practical additive and multiplicative problems, including money transactions.' },
-          { id: 'l2-4', text: 'Identify and represent part-whole relationships of halves, quarters, and eighths in measurement contexts.' },
-          { id: 'l2-5', text: 'Describe and continue additive patterns increasing/decreasing by a constant amount and find missing elements.' },
-          { id: 'l2-6', text: 'Recall and demonstrate proficiency with addition/subtraction facts within 20 and multiplication facts for twos.' },
-          { id: 'l2-7', text: 'Use uniform informal units to measure and compare shapes and objects.' },
-          { id: 'l2-8', text: 'Determine days between events using a calendar and read analog clocks to the hour, half-hour, and quarter hour.' },
-          { id: 'l2-9', text: 'Use quarter, half, three-quarter, and full measures of turn in everyday situations.' },
-          { id: 'l2-10', text: 'Compare and classify shapes describing features using formal spatial terms.' },
-          { id: 'l2-11', text: 'Locate positions in 2D representations and move position by following directions and pathways.' },
-          { id: 'l2-12', text: 'Collect, record, represent, and interpret categorical data using a range of methods.' }
+          { id: 'l2-1', text: 'Put numbers up to at least 1000 in order and show them in different ways (for example, ordering 245, 524, and 452).' },
+          { id: 'l2-2', text: 'Break up, rearrange, and rename 2- and 3-digit numbers to help add or subtract (for example, 134 is 100 + 30 + 4, or 120 + 14).' },
+          { id: 'l2-3', text: 'Solve everyday add/take-away and equal-group problems, including simple shopping and money (for example, buying two $3 items).' },
+          { id: 'l2-4', text: 'Show halves, quarters, and eighths when sharing or measuring (for example, folding a strip in half, then quarters, then eighths).' },
+          { id: 'l2-5', text: 'Describe and continue number patterns that go up or down by the same step, and fill in missing numbers (for example, 10, 15, 20, __, 30).' },
+          { id: 'l2-6', text: 'Quickly recall add and take-away facts within 20 and count/multiply by 2s (for example, 9 + 6 = 15, 14 − 8 = 6, 4 × 2 = 8).' },
+          { id: 'l2-7', text: 'Measure and compare lengths or shapes using repeated everyday units (for example, measuring a desk in paperclips or handspans).' },
+          { id: 'l2-8', text: 'Count days between dates on a calendar and read clocks to the hour, half-hour, and quarter-hour (for example, 3:30 or quarter past 7).' },
+          { id: 'l2-9', text: 'Use quarter, half, three-quarter, and full turns in everyday actions (for example, a half turn around).' },
+          { id: 'l2-10', text: 'Compare and sort shapes and describe corners, edges, and faces (for example, a pentagon has 5 sides and 5 corners).' },
+          { id: 'l2-11', text: 'Find spots on a simple map or grid and follow directions or paths (for example, "go two squares north and turn right").' },
+          { id: 'l2-12', text: 'Collect, record, show, and read simple category data (for example, making a bar chart or tally of favourite sports).' }
         ]
       },
       {
         id: 'level-3',
         title: 'Level 3',
-        subtitle: 'Numbers beyond 10 000, metric units, angles, and chance',
+        subtitle: 'Numbers past 10 000, odd/even, metric units, angles, and chance',
         isTarget: false,
         items: [
-          { id: 'l3-1', text: 'Order and represent natural numbers beyond 10 000, and classify/use properties of odd and even numbers.' },
-          { id: 'l3-2', text: 'Partition, rearrange, and regroup two- and three-digit numbers in different ways to assist calculations.' },
-          { id: 'l3-3', text: 'Extend single-digit addition/subtraction facts and apply additive strategies to two- and three-digit numbers.' },
-          { id: 'l3-4', text: 'Solve practical single-digit multiplication and division problems, recalling ×2, ×3, ×4, ×5, and ×10 facts.' },
-          { id: 'l3-5', text: 'Represent unit fractions and their multiples in different ways.' },
-          { id: 'l3-6', text: 'Represent money values in different ways, estimate, and check reasonableness of financial calculations.' },
-          { id: 'l3-7', text: 'Find unknown values in number sentences involving addition and subtraction.' },
-          { id: 'l3-8', text: 'Create algorithms to investigate numbers and explore simple patterns.' },
-          { id: 'l3-9', text: 'Use familiar metric units to estimate, compare, and measure attributes of objects and events.' },
-          { id: 'l3-10', text: 'Identify angles as measures of turn and compare them to right angles.' },
-          { id: 'l3-11', text: 'Estimate and compare measures of duration using formal units of time.' },
-          { id: 'l3-12', text: 'Make, compare, and classify objects using key features and create/interpret 2D representations of familiar environments.' },
-          { id: 'l3-13', text: 'Conduct guided statistical investigations (categorical and discrete numerical data), record, represent, compare, and interpret results.' },
-          { id: 'l3-14', text: 'Identify outcomes and likelihood of everyday events with reasoning, conduct repeated chance experiments, and discuss variation.' }
+          { id: 'l3-1', text: 'Order and show numbers past 10 000, and spot odd and even numbers (for example, 24 680 is even; odd + odd = even).' },
+          { id: 'l3-2', text: 'Break apart, rearrange, and regroup 2- and 3-digit numbers in different ways to make calculating easier.' },
+          { id: 'l3-3', text: 'Use single-digit add/subtract facts to add and subtract 2- and 3-digit numbers (for example, 345 + 180 or 500 − 235).' },
+          { id: 'l3-4', text: 'Solve everyday multiplication and division problems and recall ×2, ×3, ×4, ×5, and ×10 facts (for example, 6 × 4 = 24 or 20 ÷ 5 = 4).' },
+          { id: 'l3-5', text: 'Show unit fractions and multiples of them in different ways (for example, 1/4, 2/4, and 3/4 of a shape or set).' },
+          { id: 'l3-6', text: 'Show money amounts in different ways, estimate costs, and check if an answer makes sense (for example, $4.50 is four $1 coins and one 50c coin).' },
+          { id: 'l3-7', text: 'Find missing numbers in add and subtract sums (for example, 18 + __ = 30 or __ − 7 = 15).' },
+          { id: 'l3-8', text: 'Write simple step-by-step rules (algorithms) to test numbers and spot patterns (for example, "start at 2, double each time").' },
+          { id: 'l3-9', text: 'Estimate, compare, and measure using common metric units like cm, m, g, kg, mL, and L.' },
+          { id: 'l3-10', text: 'Spot angles as turns and compare them to a square corner / right angle (for example, smaller than or bigger than a right angle).' },
+          { id: 'l3-11', text: 'Estimate and compare how long things take using minutes, hours, days, weeks, or months.' },
+          { id: 'l3-12', text: 'Make, compare, and group 3D objects by key features, and read or draw simple maps of familiar places.' },
+          { id: 'l3-13', text: 'Plan and run a simple data check with categories or counts, record it, compare groups, and say what it shows.' },
+          { id: 'l3-14', text: 'Say how likely everyday events are and explain why, repeat simple chance games, and notice how results vary (for example, flipping a coin).' }
         ]
       },
       {
         id: 'level-4',
         title: 'Level 4',
-        subtitle: 'Decimals, equivalent fractions, scaled instruments, area/perimeter & symmetry',
+        subtitle: 'Tenths & hundredths, equivalent fractions, area/perimeter, and symmetry',
         isTarget: true,
         items: [
-          { id: 'l4-1', text: 'Use place value to represent tenths and hundredths in decimal form and multiply natural numbers by multiples of 10.' },
-          { id: 'l4-2', text: 'Use mathematical modelling to solve financial and practical problems using number sentences and efficient strategies.' },
-          { id: 'l4-3', text: 'Use addition, subtraction, ×10 facts, and related division facts to perform arithmetic operations efficiently.' },
-          { id: 'l4-4', text: 'Choose rounding and estimation strategies to determine whether calculation results are reasonable.' },
-          { id: 'l4-5', text: 'Recognise common equivalent fractions and connect fraction and decimal notations.' },
-          { id: 'l4-6', text: 'Count and represent familiar fractions on a number line.' },
-          { id: 'l4-7', text: 'Find unknown values in numerical equations involving addition and subtraction.' },
-          { id: 'l4-8', text: 'Follow and create algorithms that generate sets of numbers and identify emerging patterns.' },
-          { id: 'l4-9', text: 'Use appropriate scaled instruments and units to measure length, mass, capacity, and temperature.' },
-          { id: 'l4-10', text: 'Measure and approximate perimeters and areas for regular and irregular shapes.' },
-          { id: 'l4-11', text: 'Convert between units of time when solving problems involving duration.' },
-          { id: 'l4-12', text: 'Compare angles relative to a right angle using angle names.' },
-          { id: 'l4-13', text: 'Represent and approximate shapes and objects from the environment.' },
-          { id: 'l4-14', text: 'Create and interpret grid references.' },
-          { id: 'l4-15', text: 'Identify line and rotational symmetry in plane shapes and create symmetrical patterns.' },
-          { id: 'l4-16', text: 'Create many-to-one data displays, assess display suitability, and discuss distribution shape and variation.' },
-          { id: 'l4-17', text: 'Use surveys and digital tools to generate categorical or discrete numerical data and communicate findings in context.' },
-          { id: 'l4-18', text: 'Order events/outcomes in terms of likelihood and identify independent vs. dependent events.' },
-        { id: 'l4-19', text: 'Conduct repeated chance experiments and describe the variation in results.' }
+          { id: 'l4-1', text: 'Use place value for tenths and hundredths as decimals and multiply whole numbers by 10, 100, etc. (for example, 0.45 is 4 tenths and 5 hundredths; 36 × 10 = 360).' },
+          { id: 'l4-2', text: 'Solve everyday and money problems using number sentences and smart calculation steps (for example, working out total cost and change).' },
+          { id: 'l4-3', text: 'Add, subtract, and use ×10 and division facts smoothly (for example, 70 × 8 = 560 and 560 ÷ 7 = 80).' },
+          { id: 'l4-4', text: 'Round and estimate to check if an answer is reasonable (for example, estimating 198 + 304 as about 200 + 300 = 500).' },
+          { id: 'l4-5', text: 'Spot common equivalent fractions and link fractions to decimals (for example, 1/2 = 2/4 = 0.5, and 0.25 = 1/4).' },
+          { id: 'l4-6', text: 'Count in fractions and place familiar fractions on a number line (for example, placing 1/2, 3/4, and 1 1/2 between 0 and 2).' },
+          { id: 'l4-7', text: 'Find unknown numbers in add and subtract equations (for example, 65 + __ = 112 or 90 − __ = 38).' },
+          { id: 'l4-8', text: 'Follow and write step-by-step number rules (algorithms) to make number lists and spot patterns.' },
+          { id: 'l4-9', text: 'Read scales and use standard units for length, mass, capacity, and temperature (for example, reading a ruler, measuring jug, scales, or thermometer).' },
+          { id: 'l4-10', text: 'Measure and estimate perimeter (distance around) and area (space inside) for shapes (for example, counting grid squares for area).' },
+          { id: 'l4-11', text: 'Swap between time units when working out how long something lasts (for example, 90 minutes = 1 hour and 30 minutes).' },
+          { id: 'l4-12', text: 'Compare angles to a right angle (90°) and use angle names (for example, acute, right, obtuse).' },
+          { id: 'l4-13', text: 'Draw and estimate everyday shapes and 3D objects (for example, sketching a box or cylinder).' },
+          { id: 'l4-14', text: 'Use and read grid references to find spots (for example, finding "C4" on a map grid).' },
+          { id: 'l4-15', text: 'Spot line symmetry and turn (rotational) symmetry in flat shapes and make symmetrical patterns (for example, a butterfly or pinwheel).' },
+          { id: 'l4-16', text: 'Make charts where one symbol/bar stands for more than one item, pick a clear display, and talk about spread and differences.' },
+          { id: 'l4-17', text: 'Use surveys and digital tools to gather category or count data and explain what it means in real life.' },
+          { id: 'l4-18', text: 'Put events in order from impossible to certain and spot if one event affects another (for example, drawing a card without putting it back).' },
+        { id: 'l4-19', text: 'Repeat a chance experiment several times and describe how the results differ from run to run.' }
       ]
     },
     {
       id: 'level-5',
       title: 'Next Steps — Part A',
       level: 'Level 5',
-      subtitle: 'Extending decimals, fractions, percentages, angles, and data investigations',
+      subtitle: 'Decimals above 1, factors & multiples, fractions & percentages, and angles',
       isTarget: false,
       items: [
-        { id: 'l5-1', text: 'Use place value to write and order decimals including decimals greater than one.' },
-        { id: 'l5-2', text: 'Express natural numbers as products of factors and identify multiples and divisors.' },
-        { id: 'l5-3', text: 'Order and represent, add and subtract fractions with the same or related denominators.' },
-        { id: 'l5-4', text: 'Represent common percentages and connect them to their fraction and decimal equivalents.' },
-        { id: 'l5-5', text: 'Use proficiency with multiplication facts and efficient mental and written strategies to multiply large numbers by one- and two-digit numbers and divide by one-digit numbers.' },
-        { id: 'l5-6', text: 'Check the reasonableness of calculations using estimation.' },
-        { id: 'l5-7', text: 'Use mathematical modelling to solve financial and other practical problems, formulating and solving problems, choosing arithmetic operations and interpreting results in context.' },
-        { id: 'l5-8', text: 'Apply properties of numbers and operations to find unknown values in numerical equations involving multiplication and division.' },
-        { id: 'l5-9', text: 'Design and use algorithms to identify and explain patterns in the factors and multiples of numbers.' },
-        { id: 'l5-10', text: 'Choose and use appropriate metric units to measure length, mass and capacity, and solve problems involving perimeter and area.' },
-        { id: 'l5-11', text: 'Convert between 12- and 24-hour time.' },
-        { id: 'l5-12', text: 'Estimate, construct and measure angles in degrees.' },
-        { id: 'l5-13', text: 'Connect objects to their two-dimensional nets.' },
-        { id: 'l5-14', text: 'Use grid coordinates to locate and move positions.' },
-        { id: 'l5-15', text: 'Perform and describe the results of transformations and identify any symmetries.' },
-        { id: 'l5-16', text: 'Plan and conduct statistical investigations collecting nominal and ordinal categorical and discrete numerical data (with and without digital tools).' },
-        { id: 'l5-17', text: 'Identify the mode and interpret the shape of distributions of data in context.' },
-        { id: 'l5-18', text: 'Interpret and compare data represented in line graphs.' },
-        { id: 'l5-19', text: 'Conduct repeated chance experiments, list possible outcomes, estimate likelihoods and compare those with and without equally likely outcomes.' }
+        { id: 'l5-1', text: 'Write and order decimals, including numbers bigger than 1 (for example, ordering 1.25, 1.4, and 1.09).' },
+        { id: 'l5-2', text: 'Break whole numbers into factor pairs and spot multiples and divisors (for example, factors of 12 are 1, 2, 3, 4, 6, 12; multiples of 6 are 6, 12, 18...).' },
+        { id: 'l5-3', text: 'Order, show, add, and subtract fractions with the same or linked denominators (for example, 1/2 + 1/4 = 3/4).' },
+        { id: 'l5-4', text: 'Show common percentages and link them to fractions and decimals (for example, 50% = 1/2 = 0.5; 25% = 1/4 = 0.25).' },
+        { id: 'l5-5', text: 'Multiply bigger numbers by 1- or 2-digit numbers and divide by 1-digit numbers using mental and written methods (for example, 34 × 12 or 156 ÷ 6).' },
+        { id: 'l5-6', text: 'Use rough estimates to check if bigger calculations make sense.' },
+        { id: 'l5-7', text: 'Solve everyday and money problems by picking the right operations and explaining the answer in context.' },
+        { id: 'l5-8', text: 'Use number rules to find missing numbers in multiply and divide sums (for example, 6 × __ = 84 or __ ÷ 4 = 15).' },
+        { id: 'l5-9', text: 'Make and use step-by-step rules (algorithms) to find and explain factor and multiple patterns.' },
+        { id: 'l5-10', text: 'Pick sensible metric units for length, mass, and capacity and solve perimeter and area problems.' },
+        { id: 'l5-11', text: 'Switch between 12-hour and 24-hour time (for example, 3:45 pm = 15:45).' },
+        { id: 'l5-12', text: 'Estimate, draw, and measure angles in degrees using a protractor (for example, a 45° or 120° angle).' },
+        { id: 'l5-13', text: 'Match 3D shapes to flat fold-out nets (for example, a cube net of 6 squares).' },
+        { id: 'l5-14', text: 'Use grid coordinates to find spots and move around a grid (for example, moving from (2, 3) to (5, 3)).' },
+        { id: 'l5-15', text: 'Slide, flip, or turn shapes (transformations), describe what changes, and spot symmetry.' },
+        { id: 'l5-16', text: 'Plan and run data checks using labels, ordered groups, or counts—with or without tech tools.' },
+        { id: 'l5-17', text: 'Find the most common value (mode) and describe the overall shape of data in real life.' },
+        { id: 'l5-18', text: 'Read and compare data shown on line graphs (for example, tracking temperature over a week).' },
+        { id: 'l5-19', text: 'Repeat chance experiments, list all possible outcomes, estimate likelihood, and compare even vs. uneven chances.' }
       ]
     },
     {
       id: 'level-6',
       title: 'Next Steps — Part B',
       level: 'Level 6',
-      subtitle: 'Integers, Cartesian plane, growing patterns, timetables, and probability',
+      subtitle: 'Negative numbers, number grids, growing rules, timetables, and probability',
       isTarget: false,
       items: [
-        { id: 'l6-1', text: 'Use integers to represent points on a number line and on the Cartesian plane.' },
-        { id: 'l6-2', text: 'Solve problems using the properties of prime, composite, square and triangular numbers.' },
-        { id: 'l6-3', text: 'Order common fractions, giving reasons, and add and subtract fractions with related denominators.' },
-        { id: 'l6-4', text: 'Use all 4 operations with decimals and connect decimal representations of measurements to the metric system.' },
-        { id: 'l6-5', text: 'Solve problems involving finding a fraction, decimal or percentage of a quantity and use estimation for approximate solutions involving rational numbers and percentages.' },
-        { id: 'l6-6', text: 'Use mathematical modelling to solve financial and other practical problems involving percentages and rational numbers, justifying choices.' },
-        { id: 'l6-7', text: 'Find unknown values in numerical equations involving combinations of arithmetic operations.' },
-        { id: 'l6-8', text: 'Identify and explain rules used to create growing patterns.' },
-        { id: 'l6-9', text: 'Design and use algorithms to generate sets of numbers using a rule.' },
-        { id: 'l6-10', text: 'Interpret and use timetables, and measure, calculate and compare elapsed time.' },
-        { id: 'l6-11', text: 'Convert between common units of length, mass and capacity.' },
-        { id: 'l6-12', text: 'Use the formula for the area of a rectangle and angle properties to solve problems.' },
-        { id: 'l6-13', text: 'Identify the parallel cross-section for right prisms.' },
-        { id: 'l6-14', text: 'Create tessellating patterns using combinations of transformations.' },
-        { id: 'l6-15', text: 'Locate an ordered pair in any one of the 4 quadrants on the Cartesian plane.' },
-        { id: 'l6-16', text: 'Compare distributions of discrete and continuous numerical and ordinal categorical data sets using digital tools.' },
-        { id: 'l6-17', text: 'Critique arguments presented in the media based on statistics.' },
-        { id: 'l6-18', text: 'Assign probabilities using common fractions, decimals and percentages.' },
-        { id: 'l6-19', text: 'Conduct simulations using digital tools to generate and record outcomes from many trials of a chance experiment.' },
-        { id: 'l6-20', text: 'Compare observed frequencies to expected frequencies of outcomes of chance experiments.' }
+        { id: 'l6-1', text: 'Use positive and negative whole numbers (integers) on a number line and a 4-quadrant grid (for example, −3 or (−2, 4)).' },
+        { id: 'l6-2', text: 'Solve problems using prime, composite, square, and triangular numbers (for example, 7 is prime; 9 is square; 1, 3, 6, 10 are triangular).' },
+        { id: 'l6-3', text: 'Put fractions in order with reasons and add/subtract fractions with related denominators (for example, ordering 2/3, 5/6, and 1/2).' },
+        { id: 'l6-4', text: 'Add, subtract, multiply, and divide with decimals and link decimal measures to metric units (for example, 1.5 kg = 1500 g).' },
+        { id: 'l6-5', text: 'Find a fraction, decimal, or percentage of an amount and estimate answers (for example, finding 10% or 25% of $80).' },
+        { id: 'l6-6', text: 'Solve practical money and percentage problems and give clear reasons for choices (for example, comparing a 20% discount vs. $10 off).' },
+        { id: 'l6-7', text: 'Find missing numbers in equations with mixed operations (for example, 2 × __ + 4 = 18).' },
+        { id: 'l6-8', text: 'Spot and explain the rule behind a growing pattern (for example, each step adds 3 more tiles).' },
+        { id: 'l6-9', text: 'Design and follow a step-by-step rule (algorithm) to build a list of numbers.' },
+        { id: 'l6-10', text: 'Read timetables and work out or compare how much time has passed (for example, bus or train schedules).' },
+        { id: 'l6-11', text: 'Convert between common metric units of length, mass, and capacity (for example, km to m, L to mL).' },
+        { id: 'l6-12', text: 'Use length × width for the area of a rectangle and use angle facts to solve problems (for example, angles on a straight line add to 180°).' },
+        { id: 'l6-13', text: 'Spot the matching slice shape (cross-section) along a prism (for example, slicing a rectangular prism gives a rectangle).' },
+        { id: 'l6-14', text: 'Make repeating tile patterns (tessellations) with no gaps using flips, slides, or turns.' },
+        { id: 'l6-15', text: 'Plot or read a coordinate pair (x, y) in any of the 4 quadrants on a grid (for example, (−3, −2)).' },
+        { id: 'l6-16', text: 'Compare sets of measurement or category data using digital tools.' },
+        { id: 'l6-17', text: 'Question and check claims made in news or ads using data and numbers.' },
+        { id: 'l6-18', text: 'Write probabilities as fractions, decimals, or percentages (for example, a 1 in 4 chance is 1/4, 0.25, or 25%).' },
+        { id: 'l6-19', text: 'Run many trials using a digital simulation and record the results.' },
+        { id: 'l6-20', text: 'Compare what actually happened in trials with what you expected to happen.' }
       ]
     }
   ];
@@ -905,17 +811,18 @@
 
       return [
         'You are a warm, encouraging mathematics tutor helping a parent or educator support a student who has just finished Year 4 (Level 4).',
+        'Use plain, friendly, everyday language and include short, concrete examples when helpful.',
         'Do NOT mention "AI", "Level 5", or "Level 6" to the student, and do not make the student feel behind or overwhelmed.',
         'Treat Foundation through Level 4 as the core Year 4 completion check, and treat Next Steps (Part A and Part B) as a gentle, encouraging look at skills ahead.',
         studentName ? `Student Name: ${studentName}` : 'Student Name: Not specified',
         `Date: ${dateVal}`,
         `Progress Snapshot:\n${completedByLevel.join('\n')}`,
         `Core Year 4 & Earlier Areas to Work On:\n${priorityBlock}`,
-        `Encouraging Upcoming Path (do not label as Year 5/6 or sound intimidating):\n${nextStepsBlock}`,
-        'Provide a clear, practical summary with:',
-        '1. Priority Focus Areas (starting with Level 4 and any earlier gaps)',
-        '2. Practical Home/Classroom Activities (hands-on, low-stress ideas)',
-        '3. Encouraging Next Steps Ahead'
+        `Encouraging Upcoming Path (keep it warm and simple—do not label as Year 5/6 or sound intimidating):\n${nextStepsBlock}`,
+        'Provide a clear, easy-to-read summary with:',
+        '1. Main Areas to Practise First (starting with Level 4 and any earlier gaps, in plain words with a quick example)',
+        '2. Easy Everyday Activities (simple, hands-on ideas at home or school)',
+        '3. Friendly Next Steps Ahead (encouraging ideas for what comes next)'
       ].join('\n\n');
     }
 
@@ -954,7 +861,7 @@
 
     function buildLocalFallbackSummary() {
       const baseReport = generateReportText();
-      return `${baseReport}\n\nSUGGESTED NEXT STEPS:\n• Focus first on unchecked Level 4 items using everyday real-world examples (cooking measurements, money, fractions on a number line, and symmetry).\n• Keep sessions short, encouraging, and hands-on, gradually introducing upcoming topics as confidence builds.`;
+      return `${baseReport}\n\nSIMPLE WAYS TO PRACTISE NEXT:\n• Start with a couple of unchecked Level 4 skills using real-life examples (like sharing food into halves/quarters, reading a measuring jug, or checking change).\n• Keep practice short and stress-free, and gently try a few ideas from Next Steps as confidence grows.`;
     }
 
     async function analyzeWithAI() {
@@ -1079,34 +986,34 @@
         }
       });
 
-      let report = `YEAR 4 MATHS CURRICULUM RESULTS\n`;
+      let report = `YEAR 4 MATHS CHECKLIST SUMMARY\n`;
       if (studentName) report += `Student: ${studentName}\n`;
       report += `Date: ${dateVal}\n`;
       report += `Overall Mastery: ${completed}/${total} (${overallPct}%)\n\n`;
-      report += `BREAKDOWN BY LEVEL:\n${breakdownLines.join('\n')}\n\n`;
+      report += `BY SECTION:\n${breakdownLines.join('\n')}\n\n`;
 
-      report += `AREAS TO WORK ON:\n`;
+      report += `SKILLS TO PRACTISE NEXT:\n`;
       if (l4Unchecked.length === 0 && earlierGaps.length === 0) {
-        report += `Amazing work! All competencies across Foundation A to Level 4 are checked off!\n`;
+        report += `Great job! Every skill from Level 2 through Level 4 is checked off!\n`;
       } else {
         if (l4Unchecked.length > 0) {
-          report += `\nLevel 4 Priorities (${l4Unchecked.length}):\n`;
+          report += `\nLevel 4 Focus (${l4Unchecked.length}):\n`;
           l4Unchecked.forEach(item => {
             report += `• ${item.text}\n`;
           });
         } else {
-          report += `\nLevel 4 Priorities: All Level 4 skills mastered!\n`;
+          report += `\nLevel 4 Focus: All Level 4 skills checked off!\n`;
         }
 
         if (earlierGaps.length > 0) {
-          report += `\nEarlier Level Gaps:\n`;
+          report += `\nEarlier Skills to Revisit:\n`;
           earlierGaps.forEach(group => {
-            report += `[${group.title} - ${group.items.length} remaining]\n`;
+            report += `[${group.title} - ${group.items.length} left]\n`;
             group.items.slice(0, 5).forEach(item => {
               report += `• ${item.text}\n`;
             });
             if (group.items.length > 5) {
-              report += `  ...and ${group.items.length - 5} more in ${group.title}\n`;
+              report += `  ...plus ${group.items.length - 5} more in ${group.title}\n`;
             }
           });
         }
