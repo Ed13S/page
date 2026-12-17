@@ -1,202 +1,967 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Circular Functions | Methods Revision Course</title>
-<style>
-:root{--ink:#182235;--muted:#657187;--paper:#f5f7fb;--card:#fff;--line:#e2e7f0;--blue:#315efb;--pale:#edf2ff;--green:#16834b;--red:#bd3544;--shadow:0 8px 28px #1d2b4610}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
-header{background:#111c32;color:white;padding:22px max(22px,calc((100% - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:20px}
-.brand{font-weight:800;letter-spacing:.02em}.brand small{display:block;color:#b9c5dc;font-weight:500;font-size:12px}
-.layout{max-width:1180px;margin:24px auto;padding:0 18px;display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px}
-aside,.panel,.lesson{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
-aside{padding:18px;height:max-content;position:sticky;top:16px}.side-title{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:800;margin:2px 8px 12px}
-nav button{display:flex;width:100%;border:0;background:transparent;text-align:left;padding:10px 11px;border-radius:9px;gap:10px;color:#344158;cursor:pointer;font:inherit;font-size:14px}
-nav button:hover{background:#f2f5fb}nav button.active{background:var(--pale);color:#244bd0;font-weight:700}
-nav .num{width:25px;color:#7a879d;font-variant-numeric:tabular-nums}
-.progress{height:8px;background:#e9edf5;border-radius:20px;overflow:hidden;margin:10px 8px 5px}.progress span{display:block;height:100%;width:0;background:var(--blue);transition:width .25s}
-main{min-width:0}.hero{background:linear-gradient(120deg,#172541,#263d70);color:#fff;padding:30px;border-radius:18px;margin-bottom:18px}
-.kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#c4d2f5;font-weight:800}.hero h1{font-size:clamp(27px,4vw,42px);line-height:1.12;margin:8px 0 10px}.hero p{color:#dce5fa;max-width:680px;margin:0}
-.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.pill{background:#ffffff1c;border:1px solid #ffffff30;border-radius:30px;padding:5px 11px;font-size:12px}
-.lesson{padding:clamp(20px,4vw,38px)}.lesson h2{font-size:28px;line-height:1.2;margin:5px 0 8px}.lesson h3{font-size:19px;margin:26px 0 8px}.lesson p{margin:9px 0}.sub{color:var(--muted);margin-top:0}
-.callout{border-left:4px solid var(--blue);background:#f1f5ff;padding:13px 16px;border-radius:0 10px 10px 0;margin:16px 0}
-.warn{border-left-color:#d18b21;background:#fff8e9}.formula{background:#f7f8fc;border:1px solid var(--line);border-radius:12px;padding:15px;text-align:center;font-size:20px;font-weight:700;margin:14px 0;overflow-x:auto}
-.steps{counter-reset:step;list-style:none;padding:0}.steps li{counter-increment:step;position:relative;padding:4px 0 12px 43px}.steps li:before{content:counter(step);position:absolute;left:0;top:3px;width:29px;height:29px;border-radius:50%;background:var(--pale);color:#244bd0;display:grid;place-items:center;font-weight:800}
-table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}th,td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left}th{background:#f4f6fa}
-.diagram{background:#fbfcff;border:1px solid var(--line);border-radius:12px;padding:12px;margin:16px auto;max-width:620px;text-align:center}.diagram svg{width:100%;height:auto;max-height:330px}
-.quiz{border:1px solid var(--line);border-radius:13px;padding:17px;margin:22px 0;background:#fcfdff}.quiz h3{margin:0 0 5px}.q{font-weight:650}.answers{display:grid;gap:8px;margin:13px 0}.answers button{border:1px solid #d8deea;background:#fff;border-radius:9px;padding:10px 12px;text-align:left;cursor:pointer;font:inherit}.answers button:hover{border-color:var(--blue);background:#f5f7ff}.answers button.correct{border-color:#55a879;background:#eaf8ef;color:#12663a}.answers button.wrong{border-color:#d87983;background:#fff0f1;color:#a32939}
-.feedback{min-height:25px;font-size:14px;color:var(--muted)}.feedback.good{color:var(--green);font-weight:700}.feedback.bad{color:var(--red)}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}.btn{border:0;border-radius:9px;background:var(--blue);color:white;padding:11px 17px;font:inherit;font-weight:700;cursor:pointer}.btn.secondary{background:#eef1f7;color:#344158}.btn:disabled{opacity:.45;cursor:not-allowed}
-.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--muted);font-size:13px;margin-bottom:16px}
-footer{color:var(--muted);font-size:12px;text-align:center;padding:24px}
-@media(max-width:850px){.layout{grid-template-columns:1fr}aside{position:static}.navlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;max-height:280px;overflow:auto}.hero{padding:24px}}
-@media(max-width:520px){.navlist{grid-template-columns:1fr}.lesson{padding:19px}.hero{padding:20px}header{padding:16px 20px}}
-</style></head>
-<body>
-<header><div class="brand">METHODS / CIRCULAR FUNCTIONS<small>Year 11 revision • start from the foundations</small></div><div id="headerProgress">0% complete</div></header>
-<div class="layout">
-<aside><div class="side-title">Your course</div><div class="progress"><span id="progressBar"></span></div><div class="side-title" id="progressText">0 of 13 lessons completed</div><nav class="navlist" id="nav"></nav></aside>
-<main>
-<section class="hero"><div class="kicker">Guided revision course</div><h1>Make circular functions make sense.</h1><p>Short explanations, worked examples, diagrams and practice questions. Work through the lessons in order. You can revisit any lesson whenever you need.</p><div class="meta"><span class="pill">13 lessons</span><span class="pill">Instant feedback</span><span class="pill">Progress saved on this device</span></div></section>
-<section class="lesson" id="content"></section>
-<footer>Built around the topics and sequence in your Circular Function Booklet 2025. Progress is stored locally in this browser.</footer>
-</main></div>
-<script>
-const lessons = [
-{title:"Angles: degrees and radians",tag:"14A",intro:"An angle measures how far you turn around a circle. Degrees and radians are just two different units for measuring the same turn.",sections:[
-["Start with a full turn","A full turn is 360°. Half a turn is 180° and a quarter turn is 90°. In radians, a full turn is 2π, half a turn is π and a quarter turn is π/2."],
-["What is one radian?","One radian is the angle at the centre of a unit circle that cuts off an arc of length 1. You do not need to picture the arc every time; remember that 180° equals π radians."],
-["Convert degrees to radians","Multiply by π/180. Example: 240° × π/180 = 240π/180 = 4π/3."],
-["Convert radians to degrees","Multiply by 180/π. Example: (5π/6) × 180/π = 150°. The π cancels."],
-["Positive and negative angles","Positive angles turn anticlockwise from the positive x-axis. Negative angles turn clockwise. For example, −90° points down; 270° points to the same place."]
-],worked:"Convert −135° to radians. Multiply by π/180: −135π/180. Divide top and bottom by 45: −3π/4.",formula:"Degrees → radians: × π/180     |     Radians → degrees: × 180/π",quiz:[
-["Convert 150° to radians.",["5π/6","3π/4","2π/3","5π/4"],0,"150 × π/180 = 5π/6."],
-["Convert 3π/4 to degrees.",["120°","135°","150°","225°"],1,"3π/4 × 180/π = 135°."],
-["A negative angle turns…",["anticlockwise","clockwise","only one full turn","vertically"],1,"Negative angles turn clockwise."]
-]},
-{title:"The unit circle: sine and cosine",tag:"14B",intro:"The unit circle is a circle with radius 1 and centre (0,0). It turns trigonometry into coordinates.",sections:[
-["The coordinates","A point on the unit circle has coordinates (x,y). The horizontal coordinate is x; the vertical coordinate is y."],
-["Cosine and sine","For an angle θ, cos(θ) is the x-coordinate and sin(θ) is the y-coordinate. Remember: cosine = across; sine = up/down."],
-["The four axis points","At 0 the point is (1,0). At π/2 it is (0,1). At π it is (−1,0). At 3π/2 it is (0,−1). At 2π you return to (1,0)."],
-["The circle equation","Because the radius is 1, x² + y² = 1. This relationship becomes the Pythagorean identity later."]
-],worked:"At θ = π, the point is (−1,0). So cos(π)=−1 and sin(π)=0.",formula:"cos(θ) = x-coordinate     |     sin(θ) = y-coordinate",diagram:"unit",quiz:[
-["At θ = π/2, what are the coordinates?",["(1,0)","(0,1)","(−1,0)","(0,−1)"],1,"The top of the unit circle is (0,1)."],
-["At θ = π, what is cos(θ)?",["1","0","−1","undefined"],2,"Cosine is the x-coordinate. At the left point x = −1."],
-["At θ = 3π/2, what is sin(θ)?",["1","0","−1","undefined"],2,"Sine is the y-coordinate. At the bottom y = −1."]
-]},
-{title:"Tangent and the quadrants",tag:"14C",intro:"Tangent is built from sine and cosine. The quadrant tells you whether each value is positive or negative.",sections:[
-["Tangent","Tangent is sine divided by cosine: tan(θ)=sin(θ)/cos(θ). On the unit circle this is y/x. If cosine is zero, tangent is undefined."],
-["The four quadrants","Quadrant I: all three are positive. Quadrant II: sine is positive. Quadrant III: tangent is positive. Quadrant IV: cosine is positive."],
-["Why signs matter","For an angle in quadrant II, x is negative and y is positive. So cosine is negative, sine is positive and tangent is negative."]
-],worked:"If sin(θ)=3/5 and cos(θ)=4/5, then tan(θ)=(3/5)/(4/5)=3/4.",formula:"tan(θ) = sin(θ) ÷ cos(θ) = y/x",diagram:"quadrants",quiz:[
-["Which function is positive in quadrant II?",["cosine only","sine only","tangent only","all three"],1,"Sine is positive in quadrant II."],
-["If sin θ = 0.6 and cos θ = 0.8, tan θ is…",["0.48","4/3","0.75","1.4"],2,"0.6 ÷ 0.8 = 0.75."],
-["Tangent is undefined when…",["sine is zero","cosine is zero","sine is one","angle is negative"],1,"Tangent divides by cosine, so division by zero is undefined."]
-]},
-{title:"Symmetry and reference angles",tag:"14D",intro:"Angles in different quadrants can share the same reference angle. Their values have the same size but may have different signs.",sections:[
-["Reference angle","The reference angle is the small positive angle between the terminal arm and the x-axis. For 150°, the reference angle is 180°−150°=30°."],
-["Use symmetry","150° and 30° have the same sine because their points have the same height. Their cosine values have opposite signs because they are on opposite sides of the y-axis."],
-["Negative angles","sin(−θ)=−sin(θ); cos(−θ)=cos(θ); tan(−θ)=−tan(θ). Sine and tangent change sign; cosine stays the same."],
-["A quick sign check","Before writing an answer, identify the quadrant. This prevents a correct reference-angle value from getting the wrong sign."]
-],worked:"Find cos(150°). The reference angle is 30°. Cosine is negative in quadrant II. cos(150°)=−cos(30°)=−√3/2.",formula:"sin(−θ)=−sin θ     cos(−θ)=cos θ     tan(−θ)=−tan θ",diagram:"quadrants",quiz:[
-["The reference angle for 210° is…",["30°","60°","150°","210°"],0,"210° is in quadrant III; 210°−180°=30°."],
-["cos(−60°) equals…",["−1/2","1/2","−√3/2","√3/2"],1,"Cosine is an even function: cos(−θ)=cos θ."],
-["sin(150°) is…",["−1/2","1/2","−√3/2","√3/2"],1,"Reference angle 30°, and sine is positive in quadrant II."]
-]},
-{title:"Exact values and special triangles",tag:"14E",intro:"Exact values are answers written neatly using fractions and surds (square roots), rather than decimals.",sections:[
-["The 45° triangle","A right-angled isosceles triangle has side lengths 1, 1 and √2. Therefore sin45°=cos45°=√2/2 and tan45°=1."],
-["The 30°–60° triangle","Its side lengths are 1, √3 and 2. Therefore sin30°=1/2, cos30°=√3/2, sin60°=√3/2 and cos60°=1/2."],
-["Learn this table","These values are used repeatedly in exact-value questions and when solving equations without a calculator."]
-],worked:"Find sin(120°). The reference angle is 60°. Sine is positive in quadrant II. So sin(120°)=sin(60°)=√3/2.",formula:"30°: sin=1/2, cos=√3/2, tan=√3/3     |     45°: sin=cos=√2/2, tan=1     |     60°: sin=√3/2, cos=1/2, tan=√3",quiz:[
-["cos(60°) is…",["√3/2","1/2","√2/2","1"],1,"In the 30–60–90 triangle, cos 60° = adjacent/hypotenuse = 1/2."],
-["tan(45°) is…",["0","1/2","1","√3"],2,"The opposite and adjacent sides are equal, so tan45°=1."],
-["sin(120°) is…",["−√3/2","√3/2","1/2","−1/2"],1,"Reference angle 60°; sine is positive in quadrant II."]
-]},
-{title:"Basic sine and cosine graphs",tag:"14F",intro:"A sine or cosine graph shows how the function's value changes as the angle changes.",sections:[
-["Sine graph","y=sin(x) starts at 0, rises to 1 at π/2, returns to 0 at π, falls to −1 at 3π/2, then returns to 0 at 2π."],
-["Cosine graph","y=cos(x) starts at 1, reaches 0 at π/2, −1 at π, 0 at 3π/2 and 1 at 2π."],
-["Five key points","To sketch one cycle, mark the start, maximum, middle crossing, minimum and end. Join them with a smooth curve."],
-["Graph vocabulary","Domain is allowed x-values. Range is allowed y-values. Amplitude is the distance from the middle line to a peak. Period is the length of one complete cycle. Median is the middle horizontal line."]
-],worked:"For y=sin(x), plot (0,0), (π/2,1), (π,0), (3π/2,−1), (2π,0), then join smoothly.",formula:"For y=sin x or y=cos x: amplitude 1, period 2π, range [−1,1], median y=0.",diagram:"wave",quiz:[
-["The period of y=sin(x) is…",["π","2π","π/2","1"],1,"One complete sine cycle takes 2π."],
-["The range of y=cos(x) is…",["[0,1]","[−1,1]","all real numbers","[−2,2]"],1,"Sine and cosine values stay between −1 and 1."],
-["Where does y=cos(x) start?",["0","1","−1","undefined"],1,"At x=0, cos(0)=1."]
-]},
-{title:"Graph dilations and reflections",tag:"14F",intro:"Numbers multiplying the function change its height. Numbers multiplying x change how quickly the graph completes a cycle.",sections:[
-["Vertical stretch: A","For y=A sin(nx) or y=A cos(nx), the amplitude is |A|. If A=3, the graph is three times as tall."],
-["Reflection","If A is negative, the graph is reflected in the x-axis. For example, −2sin(x) has a minimum of −2 and maximum of 0."],
-["Horizontal change: n","The period becomes 2π/|n|. A larger n makes the wave complete more cycles in the same horizontal distance."],
-["Range","With no vertical shift, the range is [−|A|, |A|]."]
-],worked:"For y=5cos(3x), amplitude=5 and period=2π/3. One cycle runs from x=0 to x=2π/3.",formula:"Amplitude = |A|     Period = 2π/|n|     Range = [−|A|, |A|]",quiz:[
-["For y=4sin(2x), the amplitude is…",["2","4","π","8"],1,"Amplitude is the absolute value of the number in front: |4|=4."],
-["For y=3cos(6x), the period is…",["6π","3π","π/3","2π/3"],3,"Period = 2π/6 = π/3."],
-["The negative in y=−sin(x) causes…",["a shift right","a reflection in the x-axis","a vertical shift up","a longer period"],1,"A negative multiplier reflects the graph in the x-axis."]
-]},
-{title:"Solving trigonometric equations",tag:"14G",intro:"Solving a trig equation means finding every angle in the stated interval that makes the equation true.",sections:[
-["Step 1: isolate the trig function","For 2cos(x)+1=0, subtract 1 and divide by 2: cos(x)=−1/2."],
-["Step 2: find the reference angle","Use exact values or the calculator. cos(reference angle)=1/2 gives reference angle π/3."],
-["Step 3: choose the quadrants","Cosine is negative in quadrants II and III. So in [0,2π), x=2π/3 and x=4π/3."],
-["Step 4: check the interval","Only include answers inside the interval the question gives. Do not include extra turns."]
-],worked:"Solve cos(x)=−1/2 for x∈[0,2π). Reference angle π/3. Cosine is negative in QII and QIII. Answers: x=2π/3, 4π/3.",formula:"First isolate sin(x), cos(x) or tan(x). Then use reference angle + quadrant signs + stated interval.",quiz:[
-["Solve sin(x)=1/2 for x∈[0,2π).",["π/6, 5π/6","π/3, 2π/3","7π/6, 11π/6","π/6 only"],0,"Sine is positive in quadrants I and II; reference angle π/6."],
-["Solve cos(x)=−1 for x∈[0,2π).",["0","π/2","π","3π/2"],2,"Cosine is −1 at the leftmost point, x=π."],
-["For tan(x)=√3 in [0,2π), the answers are…",["π/3, 4π/3","π/3, 2π/3","2π/3, 5π/3","π/6, 7π/6"],0,"Tangent is positive in quadrants I and III; reference angle π/3."]
-]},
-{title:"Horizontal translations",tag:"14H",intro:"A horizontal translation moves the entire wave left or right without changing its height or period.",sections:[
-["Read the brackets","In y=sin(x−b), the graph moves right by b. In y=sin(x+b), it moves left by b."],
-["The sign feels backwards","The expression x−π/4 means shift right π/4. The expression x+π/4 means shift left π/4."],
-["The n factor","For y=A sin(n(x−b)), the horizontal shift is b and the period is 2π/|n|. Keep the brackets together when identifying the shift."]
-],worked:"For y=3sin(x−π/2), amplitude=3, period=2π and shift right π/2.",formula:"y=A sin(n(x−b)) + c: horizontal shift = b to the right. A plus inside means left.",quiz:[
-["y=sin(x−π/3) shifts…",["left π/3","right π/3","up π/3","down π/3"],1,"Minus inside the brackets means shift right."],
-["y=cos(x+2) shifts…",["right 2","left 2","up 2","down 2"],1,"Plus inside the brackets means shift left."],
-["A horizontal shift changes the…",["amplitude only","period only","position of the graph","range only"],2,"A translation changes position, not amplitude or period."]
-]},
-{title:"Vertical translations and full sine/cosine form",tag:"14I",intro:"Adding a number at the end moves the graph up or down. It changes the middle line, maximum and minimum.",sections:[
-["The vertical shift c","In y=A sin(n(x−b))+c, the graph moves up c if c is positive, or down if c is negative."],
-["Median line","The median is y=c. The wave oscillates equally above and below this line."],
-["Maximum and minimum","Maximum = c+|A|. Minimum = c−|A|. The range is [c−|A|, c+|A|]."],
-["Put all features together","Identify A, n, b and c separately. Then state amplitude, period, horizontal shift, median, maximum, minimum and range."]
-],worked:"For y=2cos(x)+1: amplitude 2; period 2π; median y=1; maximum 3; minimum −1; range [−1,3].",formula:"Amplitude |A|     Period 2π/|n|     Median y=c     Max c+|A|     Min c−|A|",quiz:[
-["For y=3sin(x)−2, the median is…",["y=3","y=−2","y=1","y=0"],1,"The constant at the end gives the median: y=−2."],
-["For y=2cos(x)+4, the maximum is…",["2","4","6","−6"],2,"Maximum = c+|A| = 4+2 = 6."],
-["For y=2sin(3x)−1, the period is…",["2π","π","2π/3","3π"],2,"Period = 2π/3."]
-]},
-{title:"Further symmetry and identities",tag:"14J",intro:"Identities are equations that are true for every allowed angle. They help you find missing values and simplify expressions.",sections:[
-["Pythagorean identity","sin²(θ)+cos²(θ)=1. The square applies to the value of sine or cosine."],
-["Find a missing value","If sin(θ)=0.6, then cos²(θ)=1−0.36=0.64. So cos(θ)=±0.8. The quadrant tells you which sign."],
-["Tangent identity","tan(θ)=sin(θ)/cos(θ). Use this when sine and cosine are known."],
-["Complementary relationship","sin(θ)=cos(π/2−θ) and cos(θ)=sin(π/2−θ). The two angles add to a right angle."]
-],worked:"If sin θ=0.6 and θ is in quadrant II, cos θ=−√(1−0.36)=−0.8. Then tan θ=0.6/−0.8=−0.75.",formula:"sin²θ + cos²θ = 1     |     tanθ = sinθ/cosθ",quiz:[
-["If sin θ=0.8, then cos² θ equals…",["0.2","0.36","0.64","1.8"],1,"cos²θ=1−sin²θ=1−0.64=0.36."],
-["If sin θ=0.6 and cos θ=−0.8, tan θ is…",["0.75","−0.75","1.4","−1.4"],1,"tan=sin/cos=0.6/(−0.8)=−0.75."],
-["sin(θ) equals…",["cos(π/2−θ)","cos(π−θ)","tan(θ)","1−cos(θ)"],0,"Sine and cosine are complementary at angles that add to π/2."]
-]},
-{title:"Tangent graphs",tag:"14K",intro:"Tangent graphs look different from sine and cosine. They do not have a maximum or minimum, and they contain vertical asymptotes.",sections:[
-["Basic tangent graph","y=tan(x) crosses the origin and repeats every π. Its range is all real numbers."],
-["Asymptotes","Tangent is undefined where cosine is zero. For tan(x), vertical asymptotes occur at x=π/2+kπ, where k is any integer."],
-["Period","For y=A tan(nx)+c, period=π/|n|. The graph is vertically stretched by |A| and shifted to median y=c."],
-["No amplitude","Tangent is unbounded: it rises and falls without a maximum or minimum. Therefore amplitude does not exist."]
-],worked:"For y=2tan(3x)+1, period=π/3, median y=1, range is all real numbers. Asymptotes occur where 3x=π/2+kπ.",formula:"Tangent period = π/|n|     Median = c     Range = ℝ     Amplitude: none",diagram:"tan",quiz:[
-["The period of tan(x) is…",["2π","π","π/2","1"],1,"Tangent repeats after π."],
-["The basic tan(x) graph has asymptotes at…",["x=kπ","x=π/2+kπ","x=2kπ","y=0"],1,"Tangent is undefined where cosine is zero."],
-["Amplitude of y=4tan(x) is…",["4","1","π","does not exist"],3,"Tangent is unbounded, so amplitude does not exist."]
-]},
-{title:"General solutions",tag:"14M",intro:"A general solution describes every angle that works, including angles after many complete turns.",sections:[
-["Why there are infinitely many","Sine and cosine repeat every 2π. Tangent repeats every π. So a solution repeats again and again."],
-["Sine and cosine","For sin(x)=a, there are generally two positions per cycle. Add 2nπ to the repeating solutions. For cos(x)=a, use the two symmetric positions and add 2nπ."],
-["Tangent","For tan(x)=a, solutions are π apart. One solution plus nπ gives all solutions."],
-["What does n mean?","n is any integer: …−2, −1, 0, 1, 2… This allows all positive and negative turns."],
-["Equations with 2x or 3x","First solve for the angle inside the trig function, such as θ=2x. Find all θ solutions, then divide by 2 to get x. Check the original domain if one is given."]
-],worked:"tan(x)=√3. The reference solution is π/3. Tangent repeats every π, so x=π/3+nπ, n∈ℤ.",formula:"Sine/cosine repeat every 2π. Tangent repeats every π.",quiz:[
-["The repeat period for cosine is…",["π","2π","π/2","4π"],1,"Sine and cosine repeat every 2π."],
-["The repeat period for tangent is…",["π","2π","π/2","4π"],0,"Tangent repeats every π."],
-["If tan(x)=1, a general solution is…",["x=π/4+2nπ","x=π/4+nπ","x=π/2+nπ","x=nπ"],1,"tan(π/4)=1 and tangent repeats every π."]
-]},
-{title:"Applications: tides and populations",tag:"14N",intro:"Circular functions model quantities that rise and fall in repeating cycles, such as tides and seasonal populations.",sections:[
-["Read the model","A model such as H(t)=4cos(πt/6) gives the tide height H in metres at time t hours after midnight."],
-["Amplitude and median","In H(t)=a+Acos(kt), the median is a and the amplitude is |A|. Maximum=a+|A|; minimum=a−|A|."],
-["Find the period","For sine or cosine with kt inside, period=2π/|k|. If k=π/6, period=2π÷(π/6)=12 hours."],
-["Find a time","Substitute the time into the model. For 2 pm, use t=14 if t is hours after midnight. Check calculator mode is radians if the angle uses π."],
-["Solve a threshold","If a pier is accessible when H(t)<2, first solve the boundary equation H(t)=2. Then use the graph or test intervals to decide where the height is below 2."],
-["Population models","A model P(t)=a+b sin(mt) has midline a, amplitude |b| and period 2π/|m|. Read the graph to identify the midline, peak/trough and cycle length."]
-],worked:"For H(t)=4cos(πt/6), amplitude=4, median=0 and period=12 hours. At midnight t=0, H(0)=4cos(0)=4 metres. The tide is at its maximum.",formula:"For a + A sin(kt) or a + A cos(kt): median a; amplitude |A|; period 2π/|k|.",quiz:[
-["For H(t)=7.2+2.4cos(πt/8), the median depth is…",["2.4 m","7.2 m","9.6 m","4.8 m"],1,"The constant term 7.2 is the midline."],
-["For H(t)=4cos(πt/6), the period is…",["6 hours","8 hours","12 hours","24 hours"],2,"Period=2π÷(π/6)=12 hours."],
-["If P(t)=200+50sin(πt), the maximum population is…",["50","150","200","250"],3,"Maximum=midline+amplitude=200+50=250."]
-]}
-];
-let current=0, completed=JSON.parse(localStorage.getItem("cf_done")||"[]"), scores=JSON.parse(localStorage.getItem("cf_scores")||"{}");
-const nav=document.getElementById("nav"), content=document.getElementById("content");
-function progress(){let p=Math.round(completed.length/lessons.length*100);document.getElementById("progressBar").style.width=p+"%";document.getElementById("progressText").textContent=completed.length+" of "+lessons.length+" lessons completed";document.getElementById("headerProgress").textContent=p+"% complete"}
-function renderNav(){nav.innerHTML="";lessons.forEach((l,i)=>{let b=document.createElement("button");b.className=(i===current?"active ":"")+(completed.includes(i)?"done":"");b.innerHTML=`<span class="num">${completed.includes(i)?"✓":String(i+1).padStart(2,"0")}</span><span>${l.title}</span>`;b.onclick=()=>{current=i;render()};nav.appendChild(b)})}
-function unitSvg(type){if(type==="unit"||type==="quadrants"){let labels=type==="unit"?'<text x="180" y="22">π/2</text><text x="337" y="184">0 / 2π</text><text x="180" y="352">3π/2</text><text x="14" y="184">π</text>':'<text x="250" y="65">QII: sin +</text><text x="20" y="65">QI: all +</text><text x="20" y="305">QIII: tan +</text><text x="250" y="305">QIV: cos +</text>';return `<div class="diagram"><svg viewBox="0 0 360 370" role="img" aria-label="Unit circle"><circle cx="180" cy="185" r="145" fill="none" stroke="#315efb" stroke-width="2.5"/><path d="M15 185H345 M180 15V355" stroke="#69778e" stroke-width="1.5"/><path d="M180 185L180 40" stroke="#16834b" stroke-width="3"/><circle cx="180" cy="40" r="5" fill="#16834b"/><circle cx="325" cy="185" r="5" fill="#315efb"/><circle cx="180" cy="330" r="5" fill="#315efb"/><circle cx="35" cy="185" r="5" fill="#315efb"/><text x="350" y="178">x</text><text x="188" y="18">y</text>${labels}</svg><small>Positive angles turn anticlockwise from the positive x-axis.</small></div>`}
-if(type==="wave")return `<div class="diagram"><svg viewBox="0 0 620 230"><path d="M25 115H600 M45 20V210" stroke="#7a879d"/><path d="M45 115 C85 5 125 5 165 115 S245 225 285 115 S365 5 405 115 S485 225 525 115 S565 5 605 115" fill="none" stroke="#315efb" stroke-width="3"/><path d="M45 115 C85 5 125 5 165 115 S245 225 285 115 S365 5 405 115 S485 225 525 115 S565 5 605 115" fill="none" stroke="#315efb" stroke-width="3" opacity=".15"/><text x="40" y="135">0</text><text x="165" y="135">π/2</text><text x="285" y="135">π</text><text x="405" y="135">3π/2</text><text x="590" y="135">2π</text><text x="12" y="24">y</text></svg><small>One sine cycle: start, peak, middle, trough, finish.</small></div>`;
-if(type==="tan")return `<div class="diagram"><svg viewBox="0 0 620 250"><path d="M20 125H600 M310 15V235" stroke="#7a879d"/><path d="M155 15V235 M465 15V235" stroke="#bd3544" stroke-dasharray="6 5"/><path d="M35 20 C100 30 125 70 145 125 S165 220 185 230 M335 20 C400 30 435 70 455 125 S475 220 495 230 M-120 20 C-40 30 0 70 25 125 S45 220 65 230" fill="none" stroke="#315efb" stroke-width="3"/><text x="120" y="245">−π/2</text><text x="300" y="145">0</text><text x="440" y="245">π/2</text></svg><small>Red dashed lines show vertical asymptotes.</small></div>`;
-return ""}
-function render(){let l=lessons[current];renderNav();progress();let sections=l.sections.map((s,i)=>`<h3>${i+1}. ${s[0]}</h3><p>${s[1]}</p>`).join("");let quiz=l.quiz.map((q,i)=>`<div class="quiz" data-q="${i}"><h3>Check your understanding · ${i+1}</h3><p class="q">${q[0]}</p><div class="answers">${q[1].map((a,j)=>`<button data-a="${j}">${String.fromCharCode(65+j)}. ${a}</button>`).join("")}</div><div class="feedback" aria-live="polite">Choose an answer to check it.</div></div>`).join("");
-content.innerHTML=`<div class="topline"><span>${l.tag} · LESSON ${current+1} OF ${lessons.length}</span><span>${scores[current]!==undefined?"Best quiz: "+scores[current]+"/"+l.quiz.length:"Not tested yet"}</span></div><h2>${l.title}</h2><p class="sub">${l.intro}</p>${sections}${unitSvg(l.diagram)}<div class="callout"><strong>Worked example</strong><p>${l.worked}</p></div><div class="formula">${l.formula}</div><div class="callout warn"><strong>Exam habit</strong><p>Write down the formula or rule you are using, show the substitution, and check whether the answer needs an exact value, decimal or specified interval.</p></div><h3>Practice questions</h3><p class="sub">Answer each question. If you get one wrong, read the explanation and try again.</p>${quiz}<div class="actions"><button class="btn secondary" onclick="prev()" ${current===0?"disabled":""}>← Previous lesson</button><button class="btn" onclick="finishLesson()">Mark lesson complete</button><button class="btn secondary" onclick="next()" ${current===lessons.length-1?"disabled":""}>Next lesson →</button></div>`;
-content.querySelectorAll(".quiz").forEach(box=>{let qi=+box.dataset.q,q=l.quiz[qi];box.querySelectorAll("button").forEach(btn=>btn.onclick=()=>{let chosen=+btn.dataset.a,fb=box.querySelector(".feedback");box.querySelectorAll("button").forEach(b=>b.classList.remove("correct","wrong"));if(chosen===q[2]){btn.classList.add("correct");fb.className="feedback good";fb.textContent="Correct. "+q[3];box.dataset.correct="1"}else{btn.classList.add("wrong");fb.className="feedback bad";fb.textContent="Not quite. "+q[3];box.dataset.correct="0"}let done=[...content.querySelectorAll(".quiz")].filter(x=>x.dataset.correct==="1").length;scores[current]=done;scores=Object.assign({},scores);localStorage.setItem("cf_scores",JSON.stringify(scores));})})}
-function finishLesson(){let boxes=[...content.querySelectorAll(".quiz")],correct=boxes.filter(x=>x.dataset.correct==="1").length;if(correct<boxes.length){alert(`You have ${correct} of ${boxes.length} correct. Have another go at the remaining questions, then mark the lesson complete.`);return}if(!completed.includes(current))completed.push(current);localStorage.setItem("cf_done",JSON.stringify(completed));render();alert("Lesson completed. Great work.");}
-function prev(){if(current>0){current--;render()}}function next(){if(current<lessons.length-1){current++;render()}}
-render();
-</script></body></html>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Year 4 Mathematics Curriculum Checklist</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Smooth accordion animation */
+    .accordion-content {
+      transition: max-height 0.3s ease-out, opacity 0.25s ease-out;
+      overflow: hidden;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    /* Custom checkbox styling */
+    .custom-checkbox:checked {
+      background-color: #10b981;
+      border-color: #10b981;
+      background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='white' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3e%3c/svg%3e");
+      background-size: 100% 100%;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen pb-28">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Header Section -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">Mathematics Curriculum Checklist</h1>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-800">
+                End of Year 4
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-500">Foundation Level A through Level 4 Achievement Standards</p>
+          </div>
+        </div>
+
+        <!-- Top Quick Actions -->
+        <div class="flex items-center gap-2 self-start md:self-center">
+          <button id="toggle-settings-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+            </svg>
+            <span>ntfy Settings</span>
+            <span id="ntfy-status-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+          </button>
+          <button id="header-send-btn" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition-all">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+            </svg>
+            Send Results
+          </button>
+        </div>
+      </div>
+
+      <!-- Collapsible ntfy Settings Panel -->
+      <div id="settings-panel" class="hidden mt-4 pt-4 border-t border-slate-200">
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 class="text-sm font-semibold text-slate-800">ntfy.sh Push Notification Settings</h2>
+              <p class="text-xs text-slate-500">Enter your topic name to receive the checklist summary and "needs work" report directly on your phone or desktop.</p>
+            </div>
+            <span id="settings-saved-badge" class="hidden text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-1 rounded-md">Saved locally</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="ntfy-topic" class="block text-xs font-medium text-slate-700 mb-1">Topic Name <span class="text-rose-500">*</span></label>
+              <input type="text" id="ntfy-topic" placeholder="e.g., my-year4-maths-results" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white" />
+            </div>
+            <div>
+              <label for="ntfy-server" class="block text-xs font-medium text-slate-700 mb-1">Server URL (optional)</label>
+              <input type="url" id="ntfy-server" placeholder="https://ntfy.sh" value="https://ntfy.sh" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Student Info & Progress Summary Card -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <!-- Student Details Inputs -->
+        <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="student-name" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Student Name</label>
+            <input type="text" id="student-name" placeholder="Optional" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-shadow" />
+          </div>
+          <div>
+            <label for="assessment-date" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Date</label>
+            <input type="date" id="assessment-date" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-shadow" />
+          </div>
+        </div>
+
+        <!-- Progress Bars -->
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 lg:pt-0 lg:border-l lg:border-slate-100 lg:pl-6">
+          <!-- Overall Progress -->
+          <div>
+            <div class="flex items-end justify-between mb-1.5">
+              <div>
+                <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Overall Mastery</span>
+                <p id="overall-count-text" class="text-xs text-slate-500">0 / 0 skills</p>
+              </div>
+              <span id="overall-percent" class="text-2xl font-extrabold text-slate-900">0%</span>
+            </div>
+            <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+              <div id="overall-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <!-- Level 4 Target Progress -->
+          <div class="bg-indigo-50/70 rounded-xl p-3 border border-indigo-100">
+            <div class="flex items-end justify-between mb-1.5">
+              <div>
+                <span class="text-xs font-bold text-indigo-700 uppercase tracking-wider">Level 4 Target</span>
+                <p id="level4-count-text" class="text-xs text-indigo-600/80">0 / 0 skills</p>
+              </div>
+              <span id="level4-percent" class="text-2xl font-extrabold text-indigo-700">0%</span>
+            </div>
+            <div class="w-full h-3 bg-indigo-200/60 rounded-full overflow-hidden">
+              <div id="level4-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Controls Bar: Filters & Expand/Collapse -->
+    <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <!-- Filter Pills -->
+      <div class="inline-flex bg-slate-200/70 p-1 rounded-xl self-start">
+        <button type="button" data-filter="all" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-slate-900 shadow-sm">
+          All Skills
+        </button>
+        <button type="button" data-filter="completed" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-600 hover:text-slate-900">
+          Completed
+        </button>
+        <button type="button" data-filter="needs-work" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-600 hover:text-slate-900">
+          Needs Work
+        </button>
+      </div>
+
+      <!-- Expand / Collapse All + Reset -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <button id="expand-all-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 transition-colors">
+          Expand All
+        </button>
+        <button id="collapse-all-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 transition-colors">
+          Collapse All
+        </button>
+        <button id="reset-progress-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-rose-200 hover:bg-rose-50 text-rose-600 transition-colors">
+          Clear Checks
+        </button>
+      </div>
+    </section>
+
+    <!-- Curriculum Accordions Container -->
+    <div id="levels-container" class="space-y-4">
+      <!-- Dynamically rendered by JavaScript -->
+    </div>
+
+    <!-- Empty Filter State -->
+    <div id="empty-filter-state" class="hidden text-center py-12 bg-white rounded-2xl border border-slate-200">
+      <div class="w-12 h-12 mx-auto rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mb-3">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
+        </svg>
+      </div>
+      <h3 class="text-sm font-semibold text-slate-800">No items match this filter</h3>
+      <p class="text-xs text-slate-500 mt-1">Try switching back to "All Skills" to see the full checklist.</p>
+    </div>
+
+  </main>
+
+  <!-- Sticky Bottom Action Bar -->
+  <div class="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur border-t border-slate-200 shadow-lg z-30">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="flex items-center gap-3 text-xs sm:text-sm text-slate-600">
+        <span id="bottom-summary-text" class="font-medium text-slate-800">0 of 0 completed</span>
+        <span class="hidden sm:inline text-slate-300">|</span>
+        <span id="bottom-needs-work-text" class="text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full font-medium border border-amber-200">0 need work</span>
+      </div>
+      <div class="flex items-center gap-2 w-full sm:w-auto">
+        <button id="copy-report-btn" type="button" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+          </svg>
+          Copy Report
+        </button>
+        <button id="send-ntfy-btn" type="button" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition-all disabled:opacity-60 disabled:cursor-not-allowed">
+          <svg id="send-btn-icon" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+          </svg>
+          <span id="send-btn-text">Send Results via ntfy</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal (replaces native confirm()) -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-xl max-w-sm w-full p-6 border border-slate-200">
+      <h3 class="text-base font-bold text-slate-900">Clear all progress?</h3>
+      <p class="text-sm text-slate-600 mt-1.5">This will uncheck every item across all levels. Your ntfy settings and student name will be kept.</p>
+      <div class="flex items-center justify-end gap-2 mt-5">
+        <button id="cancel-reset-btn" type="button" class="px-4 py-2 rounded-lg text-sm font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors">Cancel</button>
+        <button id="confirm-reset-btn" type="button" class="px-4 py-2 rounded-lg text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white transition-colors">Yes, Clear All</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // Curriculum Data (Foundation Level A through Level 4)
+    // Carefully broken down into clear, individual competency items.
+    // Note: The duplicate Foundation paragraph in the source text is included once.
+    // =========================================================================
+    const CURRICULUM_DATA = [
+      {
+        id: 'found-a',
+        title: 'Foundation Level A',
+        subtitle: 'Early participation and sensory-based experiences',
+        isTarget: false,
+        items: [
+          { id: 'fa-1', text: 'Participate in and respond to structured counting, sharing, adding, and taking away experiences in practical situations.' },
+          { id: 'fa-2', text: 'Respond to cause-and-effect experiences.' },
+          { id: 'fa-3', text: 'Participate in and respond to measurement activities during structured routine and non-routine school events.' },
+          { id: 'fa-4', text: 'Observe and experience shapes and objects and respond to sorting and naming them.' },
+          { id: 'fa-5', text: 'Respond when body position changes and when moving to a different environment.' }
+        ]
+      },
+      {
+        id: 'found-b',
+        title: 'Foundation Level B',
+        subtitle: 'Direct comparison and early quantity awareness',
+        isTarget: false,
+        items: [
+          { id: 'fb-1', text: 'Identify "one" object and "more" objects, and recognise one or more number names.' },
+          { id: 'fb-2', text: 'Demonstrate awareness of quantity using direct comparison to determine "more" and "different" in practical situations (partitioning, combining, sharing, adding, taking away).' },
+          { id: 'fb-3', text: 'Initiate cause-and-effect experiences.' },
+          { id: 'fb-4', text: 'Identify familiar objects as "big" or "little" using direct comparison in practical situations.' },
+          { id: 'fb-5', text: 'Show anticipation in response to routine events when transitioning between experiences.' },
+          { id: 'fb-6', text: 'Investigate attributes of shapes and objects and use direct comparison to determine "big" or "little".' },
+          { id: 'fb-7', text: 'Locate objects or people in a familiar environment.' }
+        ]
+      },
+      {
+        id: 'found-c',
+        title: 'Foundation Level C',
+        subtitle: 'Quantifying to 5, simple patterns, and single-attribute sorting',
+        isTarget: false,
+        items: [
+          { id: 'fc-1', text: 'Recognise and name groups of at least 5.' },
+          { id: 'fc-2', text: 'Use counting strategies to quantify collections to at least 5 and subitise to 3.' },
+          { id: 'fc-3', text: 'Compare collections to identify "more" and "less".' },
+          { id: 'fc-4', text: 'Communicate number names from zero to at least 5 using stable number order.' },
+          { id: 'fc-5', text: 'Partition and combine collections up to 5 in different ways.' },
+          { id: 'fc-6', text: 'Represent practical situations involving quantifying, adding/taking away one (up to 5), and equal sharing.' },
+          { id: 'fc-7', text: 'Copy simple repeating patterns.' },
+          { id: 'fc-8', text: 'Identify attributes of mass, capacity, and length using direct comparison in practical situations.' },
+          { id: 'fc-9', text: 'Connect familiar events to times of the day.' },
+          { id: 'fc-10', text: 'Name, match, and sort familiar shapes and objects based on a single attribute.' },
+          { id: 'fc-11', text: 'Describe the location of an object or person in a familiar environment and follow simple movement instructions.' },
+          { id: 'fc-12', text: 'Compare data collected in response to questions in familiar contexts.' }
+        ]
+      },
+      {
+        id: 'found-d',
+        title: 'Foundation Level D',
+        subtitle: 'Quantifying to 10, continuing patterns, and sorting data',
+        isTarget: false,
+        items: [
+          { id: 'fd-1', text: 'Connect number names, numerals, and position in the sequence from zero to at least 10.' },
+          { id: 'fd-2', text: 'Use counting strategies to quantify collections to at least 10 and subitise to 4.' },
+          { id: 'fd-3', text: 'Compare the size of collections to at least 10.' },
+          { id: 'fd-4', text: 'Partition and combine collections up to 10 in different ways.' },
+          { id: 'fd-5', text: 'Represent practical situations involving quantifying, equal sharing between 2, and adding/taking away one up to 10.' },
+          { id: 'fd-6', text: 'Copy and continue simple repeating patterns.' },
+          { id: 'fd-7', text: 'Identify attributes of mass, capacity, length, and duration using direct comparison in practical situations.' },
+          { id: 'fd-8', text: 'Order and connect familiar events to times of the day.' },
+          { id: 'fd-9', text: 'Name, create, and sort familiar shapes and objects into like groups and identify familiar shapes in the environment.' },
+          { id: 'fd-10', text: 'Describe the position and location of objects or people in relation to themselves in a familiar space.' },
+          { id: 'fd-11', text: 'Sort and compare data collected in response to questions in familiar contexts.' }
+        ]
+      },
+      {
+        id: 'found',
+        title: 'Foundation',
+        subtitle: 'Numbers to 20, simple money situations, and reasoning with shapes',
+        isTarget: false,
+        items: [
+          { id: 'f-1', text: 'Connect number names, numerals, and position in the sequence from zero to at least 20.' },
+          { id: 'f-2', text: 'Use subitising and counting strategies to quantify collections.' },
+          { id: 'f-3', text: 'Compare the size of collections to at least 20.' },
+          { id: 'f-4', text: 'Partition and combine collections up to 10 in different ways, representing these with numbers.' },
+          { id: 'f-5', text: 'Represent practical situations (including simple financial situations with money) involving quantifying, equal sharing, adding to, and taking away up to 10.' },
+          { id: 'f-6', text: 'Represent, continue, and create simple repeating patterns.' },
+          { id: 'f-7', text: 'Identify mass, capacity, length, and duration, and use direct comparison strategies to compare objects and events.' },
+          { id: 'f-8', text: 'Sequence and connect familiar events to the time of day.' },
+          { id: 'f-9', text: 'Name, create, and sort familiar shapes and give reasoning.' },
+          { id: 'f-10', text: 'Describe the position and location of themselves and objects in relation to other objects and people in a familiar space.' },
+          { id: 'f-11', text: 'Collect, sort, and compare data in response to questions in familiar contexts.' }
+        ]
+      },
+      {
+        id: 'level-2',
+        title: 'Level 2',
+        subtitle: 'Place value to 1000, fractions, informal units, and time',
+        isTarget: false,
+        items: [
+          { id: 'l2-1', text: 'Order and represent numbers to at least 1000.' },
+          { id: 'l2-2', text: 'Apply place value to partition, rearrange, rename, and regroup two- and three-digit numbers for calculations.' },
+          { id: 'l2-3', text: 'Use mathematical modelling to solve practical additive and multiplicative problems, including money transactions.' },
+          { id: 'l2-4', text: 'Identify and represent part-whole relationships of halves, quarters, and eighths in measurement contexts.' },
+          { id: 'l2-5', text: 'Describe and continue additive patterns increasing/decreasing by a constant amount and find missing elements.' },
+          { id: 'l2-6', text: 'Recall and demonstrate proficiency with addition/subtraction facts within 20 and multiplication facts for twos.' },
+          { id: 'l2-7', text: 'Use uniform informal units to measure and compare shapes and objects.' },
+          { id: 'l2-8', text: 'Determine days between events using a calendar and read analog clocks to the hour, half-hour, and quarter hour.' },
+          { id: 'l2-9', text: 'Use quarter, half, three-quarter, and full measures of turn in everyday situations.' },
+          { id: 'l2-10', text: 'Compare and classify shapes describing features using formal spatial terms.' },
+          { id: 'l2-11', text: 'Locate positions in 2D representations and move position by following directions and pathways.' },
+          { id: 'l2-12', text: 'Collect, record, represent, and interpret categorical data using a range of methods.' }
+        ]
+      },
+      {
+        id: 'level-3',
+        title: 'Level 3',
+        subtitle: 'Numbers beyond 10 000, metric units, angles, and chance',
+        isTarget: false,
+        items: [
+          { id: 'l3-1', text: 'Order and represent natural numbers beyond 10 000, and classify/use properties of odd and even numbers.' },
+          { id: 'l3-2', text: 'Partition, rearrange, and regroup two- and three-digit numbers in different ways to assist calculations.' },
+          { id: 'l3-3', text: 'Extend single-digit addition/subtraction facts and apply additive strategies to two- and three-digit numbers.' },
+          { id: 'l3-4', text: 'Solve practical single-digit multiplication and division problems, recalling ×2, ×3, ×4, ×5, and ×10 facts.' },
+          { id: 'l3-5', text: 'Represent unit fractions and their multiples in different ways.' },
+          { id: 'l3-6', text: 'Represent money values in different ways, estimate, and check reasonableness of financial calculations.' },
+          { id: 'l3-7', text: 'Find unknown values in number sentences involving addition and subtraction.' },
+          { id: 'l3-8', text: 'Create algorithms to investigate numbers and explore simple patterns.' },
+          { id: 'l3-9', text: 'Use familiar metric units to estimate, compare, and measure attributes of objects and events.' },
+          { id: 'l3-10', text: 'Identify angles as measures of turn and compare them to right angles.' },
+          { id: 'l3-11', text: 'Estimate and compare measures of duration using formal units of time.' },
+          { id: 'l3-12', text: 'Make, compare, and classify objects using key features and create/interpret 2D representations of familiar environments.' },
+          { id: 'l3-13', text: 'Conduct guided statistical investigations (categorical and discrete numerical data), record, represent, compare, and interpret results.' },
+          { id: 'l3-14', text: 'Identify outcomes and likelihood of everyday events with reasoning, conduct repeated chance experiments, and discuss variation.' }
+        ]
+      },
+      {
+        id: 'level-4',
+        title: 'Level 4',
+        subtitle: 'Decimals, equivalent fractions, scaled instruments, area/perimeter & symmetry',
+        isTarget: true,
+        items: [
+          { id: 'l4-1', text: 'Use place value to represent tenths and hundredths in decimal form and multiply natural numbers by multiples of 10.' },
+          { id: 'l4-2', text: 'Use mathematical modelling to solve financial and practical problems using number sentences and efficient strategies.' },
+          { id: 'l4-3', text: 'Use addition, subtraction, ×10 facts, and related division facts to perform arithmetic operations efficiently.' },
+          { id: 'l4-4', text: 'Choose rounding and estimation strategies to determine whether calculation results are reasonable.' },
+          { id: 'l4-5', text: 'Recognise common equivalent fractions and connect fraction and decimal notations.' },
+          { id: 'l4-6', text: 'Count and represent familiar fractions on a number line.' },
+          { id: 'l4-7', text: 'Find unknown values in numerical equations involving addition and subtraction.' },
+          { id: 'l4-8', text: 'Follow and create algorithms that generate sets of numbers and identify emerging patterns.' },
+          { id: 'l4-9', text: 'Use appropriate scaled instruments and units to measure length, mass, capacity, and temperature.' },
+          { id: 'l4-10', text: 'Measure and approximate perimeters and areas for regular and irregular shapes.' },
+          { id: 'l4-11', text: 'Convert between units of time when solving problems involving duration.' },
+          { id: 'l4-12', text: 'Compare angles relative to a right angle using angle names.' },
+          { id: 'l4-13', text: 'Represent and approximate shapes and objects from the environment.' },
+          { id: 'l4-14', text: 'Create and interpret grid references.' },
+          { id: 'l4-15', text: 'Identify line and rotational symmetry in plane shapes and create symmetrical patterns.' },
+          { id: 'l4-16', text: 'Create many-to-one data displays, assess display suitability, and discuss distribution shape and variation.' },
+          { id: 'l4-17', text: 'Use surveys and digital tools to generate categorical or discrete numerical data and communicate findings in context.' },
+          { id: 'l4-18', text: 'Order events/outcomes in terms of likelihood and identify independent vs. dependent events.' },
+          { id: 'l4-19', text: 'Conduct repeated chance experiments and describe the variation in results.' }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // Storage Keys & App State
+    // =========================================================================
+    const STORAGE_KEY_CHECKS = 'maths_checklist_y4_checks_v1';
+    const STORAGE_KEY_SETTINGS = 'maths_checklist_y4_settings_v1';
+
+    let checkedItems = {};
+    let expandedLevels = { 'level-4': true }; // Level 4 expanded by default
+    let activeFilter = 'all'; // 'all' | 'completed' | 'needs-work'
+
+    // =========================================================================
+    // Initialization
+    // =========================================================================
+    function init() {
+      // Load saved checks
+      try {
+        const savedChecks = localStorage.getItem(STORAGE_KEY_CHECKS);
+        if (savedChecks) checkedItems = JSON.parse(savedChecks);
+      } catch (e) {
+        console.warn('Could not load saved checklist state:', e);
+      }
+
+      // Load saved settings
+      try {
+        const savedSettings = JSON.parse(localStorage.getItem(STORAGE_KEY_SETTINGS) || '{}');
+        if (savedSettings.topic) document.getElementById('ntfy-topic').value = savedSettings.topic;
+        if (savedSettings.server) document.getElementById('ntfy-server').value = savedSettings.server;
+        if (savedSettings.studentName) document.getElementById('student-name').value = savedSettings.studentName;
+      } catch (e) {
+        console.warn('Could not load saved settings:', e);
+      }
+
+      // Set default date to today if empty
+      const dateInput = document.getElementById('assessment-date');
+      const today = new Date().toISOString().split('T')[0];
+      dateInput.value = today;
+
+      updateNtfyDot();
+      renderLevels();
+      updateProgressUI();
+      bindEvents();
+    }
+
+    // =========================================================================
+    // Save Helpers
+    // =========================================================================
+    function saveChecks() {
+      try {
+        localStorage.setItem(STORAGE_KEY_CHECKS, JSON.stringify(checkedItems));
+      } catch (e) {
+        console.warn('Failed to save checks:', e);
+      }
+    }
+
+    function saveSettings() {
+      try {
+        const settings = {
+          topic: document.getElementById('ntfy-topic').value.trim(),
+          server: document.getElementById('ntfy-server').value.trim() || 'https://ntfy.sh',
+          studentName: document.getElementById('student-name').value.trim()
+        };
+        localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(settings));
+        updateNtfyDot();
+
+        const badge = document.getElementById('settings-saved-badge');
+        badge.classList.remove('hidden');
+        setTimeout(() => badge.classList.add('hidden'), 1800);
+      } catch (e) {
+        console.warn('Failed to save settings:', e);
+      }
+    }
+
+    function updateNtfyDot() {
+      const topic = document.getElementById('ntfy-topic').value.trim();
+      const dot = document.getElementById('ntfy-status-dot');
+      if (topic) {
+        dot.classList.remove('bg-amber-400');
+        dot.classList.add('bg-emerald-500');
+      } else {
+        dot.classList.remove('bg-emerald-500');
+        dot.classList.add('bg-amber-400');
+      }
+    }
+
+    // =========================================================================
+    // Render Curriculum Accordions
+    // =========================================================================
+    function renderLevels() {
+      const container = document.getElementById('levels-container');
+      container.innerHTML = '';
+
+      let totalVisibleItems = 0;
+
+      // Render in order from Level 4 down? Keep Foundation A -> Level 4 as requested
+      CURRICULUM_DATA.forEach(level => {
+        const filteredItems = level.items.filter(item => {
+          const isChecked = !!checkedItems[item.id];
+          if (activeFilter === 'completed') return isChecked;
+          if (activeFilter === 'needs-work') return !isChecked;
+          return true;
+        });
+
+        totalVisibleItems += filteredItems.length;
+
+        const completedCount = level.items.filter(item => !!checkedItems[item.id]).length;
+        const totalCount = level.items.length;
+        const percent = totalCount > 0 ? Math.round((completedCount / totalCount) * 100) : 0;
+        const isExpanded = !!expandedLevels[level.id];
+
+        // Hide level completely if active filter leaves 0 matching items
+        if (activeFilter !== 'all' && filteredItems.length === 0) return;
+
+        const card = document.createElement('div');
+        card.className = `bg-white rounded-2xl border transition-all shadow-sm overflow-hidden ${
+          level.isTarget ? 'border-indigo-300 ring-1 ring-indigo-100' : 'border-slate-200'
+        }`;
+
+        // Header button
+        const headerHtml = `
+          <div class="w-full px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer select-none ${
+            level.isTarget ? 'bg-indigo-50/40 hover:bg-indigo-50/70' : 'bg-white hover:bg-slate-50/80'
+          }" data-toggle-level="${level.id}">
+            <div class="flex items-start sm:items-center gap-3">
+              <div class="mt-0.5 sm:mt-0 w-7 h-7 rounded-lg flex items-center justify-center transition-transform duration-200 shrink-0 ${
+                isExpanded ? 'rotate-180' : ''
+              } ${level.isTarget ? 'bg-indigo-100 text-indigo-700' : 'bg-slate-100 text-slate-600'}">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </div>
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h2 class="text-base font-bold ${level.isTarget ? 'text-indigo-950' : 'text-slate-900'}">${level.title}</h2>
+                  ${level.isTarget ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-indigo-600 text-white tracking-wide uppercase">End of Year 4 Target</span>` : ''}
+                </div>
+                <p class="text-xs text-slate-500 mt-0.5">${level.subtitle}</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-4 pl-10 sm:pl-0">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-semibold ${completedCount === totalCount ? 'text-emerald-600' : 'text-slate-600'}">${completedCount}/${totalCount}</span>
+                <div class="w-20 h-2 bg-slate-200 rounded-full overflow-hidden">
+                  <div class="h-full rounded-full transition-all duration-300 ${completedCount === totalCount ? 'bg-emerald-500' : (level.isTarget ? 'bg-indigo-600' : 'bg-emerald-500')}" style="width: ${percent}%"></div>
+                </div>
+                <span class="text-xs font-bold w-8 text-right ${completedCount === totalCount ? 'text-emerald-600' : 'text-slate-700'}">${percent}%</span>
+              </div>
+            </div>
+          </div>
+        `;
+
+        // Body content
+        let itemsHtml = '';
+        if (filteredItems.length === 0) {
+          itemsHtml = `<p class="text-xs text-slate-400 italic py-3">No items in this level match the current filter.</p>`;
+        } else {
+          itemsHtml = filteredItems.map(item => {
+            const isChecked = !!checkedItems[item.id];
+            return `
+              <label for="${item.id}" class="group flex items-start gap-3.5 p-3 rounded-xl border transition-all cursor-pointer ${
+                isChecked
+                  ? 'bg-emerald-50/50 border-emerald-200/80 hover:bg-emerald-50'
+                  : 'bg-white border-slate-200 hover:border-indigo-300 hover:bg-slate-50/50'
+              }">
+                <input
+                  type="checkbox"
+                  id="${item.id}"
+                  data-item-id="${item.id}"
+                  ${isChecked ? 'checked' : ''}
+                  class="custom-checkbox appearance-none w-5 h-5 mt-0.5 rounded-md border-2 border-slate-300 bg-white shrink-0 transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-1"
+                />
+                <div class="flex-1 min-w-0">
+                  <span class="text-sm leading-snug block ${isChecked ? 'text-slate-700 font-medium' : 'text-slate-800'}">${item.text}</span>
+                </div>
+                <span class="shrink-0 text-[11px] font-semibold px-2 py-0.5 rounded-full ${
+                  isChecked
+                    ? 'bg-emerald-100 text-emerald-700'
+                    : 'bg-amber-50 text-amber-700 border border-amber-200/60'
+                }">
+                  ${isChecked ? 'Done' : 'Needs work'}
+                </span>
+              </label>
+            `;
+          }).join('');
+        }
+
+        const bodyHtml = `
+          <div class="accordion-content border-t border-slate-100 ${isExpanded ? 'block' : 'hidden'}" data-level-body="${level.id}">
+            <div class="px-5 py-3 bg-slate-50/60 border-b border-slate-100 flex items-center justify-between gap-2">
+              <span class="text-xs font-medium text-slate-500">${level.items.length} competencies in ${level.title}</span>
+              <div class="flex items-center gap-2">
+                <button type="button" data-check-all="${level.id}" class="text-xs font-semibold text-emerald-700 hover:text-emerald-800 bg-emerald-50 hover:bg-emerald-100 px-2.5 py-1 rounded-md transition-colors">Check All</button>
+                <button type="button" data-uncheck-all="${level.id}" class="text-xs font-semibold text-slate-600 hover:text-slate-800 bg-slate-200/70 hover:bg-slate-200 px-2.5 py-1 rounded-md transition-colors">Uncheck All</button>
+              </div>
+            </div>
+            <div class="p-4 space-y-2.5">
+              ${itemsHtml}
+            </div>
+          </div>
+        `;
+
+        card.innerHTML = headerHtml + bodyHtml;
+        container.appendChild(card);
+      });
+
+      // Toggle empty filter state
+      const emptyState = document.getElementById('empty-filter-state');
+      if (totalVisibleItems === 0) {
+        emptyState.classList.remove('hidden');
+      } else {
+        emptyState.classList.add('hidden');
+      }
+    }
+
+    // =========================================================================
+    // Update Progress Metrics
+    // =========================================================================
+    function updateProgressUI() {
+      let total = 0;
+      let completed = 0;
+      let l4Total = 0;
+      let l4Completed = 0;
+
+      CURRICULUM_DATA.forEach(level => {
+        level.items.forEach(item => {
+          total++;
+          const isChecked = !!checkedItems[item.id];
+          if (isChecked) completed++;
+          if (level.id === 'level-4') {
+            l4Total++;
+            if (isChecked) l4Completed++;
+          }
+        });
+      });
+
+      const overallPct = total > 0 ? Math.round((completed / total) * 100) : 0;
+      const l4Pct = l4Total > 0 ? Math.round((l4Completed / l4Total) * 100) : 0;
+      const needsWork = total - completed;
+
+      document.getElementById('overall-percent').textContent = `${overallPct}%`;
+      document.getElementById('overall-count-text').textContent = `${completed} / ${total} skills`;
+      document.getElementById('overall-bar').style.width = `${overallPct}%`;
+
+      document.getElementById('level4-percent').textContent = `${l4Pct}%`;
+      document.getElementById('level4-count-text').textContent = `${l4Completed} / ${l4Total} skills`;
+      document.getElementById('level4-bar').style.width = `${l4Pct}%`;
+
+      document.getElementById('bottom-summary-text').textContent = `${completed} of ${total} completed (${overallPct}%)`;
+      document.getElementById('bottom-needs-work-text').textContent = `${needsWork} need work`;
+    }
+
+    // =========================================================================
+    // Generate Plain-Text Summary Report
+    // =========================================================================
+    function generateReportText() {
+      const studentName = document.getElementById('student-name').value.trim();
+      const dateVal = document.getElementById('assessment-date').value || new Date().toISOString().split('T')[0];
+
+      let total = 0;
+      let completed = 0;
+      const breakdownLines = [];
+
+      CURRICULUM_DATA.forEach(level => {
+        const lvlTotal = level.items.length;
+        const lvlDone = level.items.filter(i => !!checkedItems[i.id]).length;
+        total += lvlTotal;
+        completed += lvlDone;
+        const pct = Math.round((lvlDone / lvlTotal) * 100);
+        const tag = level.isTarget ? ' [Target]' : '';
+        breakdownLines.push(`- ${level.title}${tag}: ${lvlDone}/${lvlTotal} (${pct}%)`);
+      });
+
+      const overallPct = Math.round((completed / total) * 100);
+
+      // Build "Needs Work" prioritized by Level 4 first, then earlier levels
+      const level4 = CURRICULUM_DATA.find(l => l.id === 'level-4');
+      const l4Unchecked = level4.items.filter(i => !checkedItems[i.id]);
+
+      const earlierGaps = [];
+      CURRICULUM_DATA.filter(l => l.id !== 'level-4').reverse().forEach(level => {
+        const unchecked = level.items.filter(i => !checkedItems[i.id]);
+        if (unchecked.length > 0) {
+          earlierGaps.push({ title: level.title, items: unchecked });
+        }
+      });
+
+      let report = `YEAR 4 MATHS CURRICULUM RESULTS\n`;
+      if (studentName) report += `Student: ${studentName}\n`;
+      report += `Date: ${dateVal}\n`;
+      report += `Overall Mastery: ${completed}/${total} (${overallPct}%)\n\n`;
+      report += `BREAKDOWN BY LEVEL:\n${breakdownLines.join('\n')}\n\n`;
+
+      report += `AREAS TO WORK ON:\n`;
+      if (l4Unchecked.length === 0 && earlierGaps.length === 0) {
+        report += `Amazing work! All competencies across Foundation A to Level 4 are checked off!\n`;
+      } else {
+        if (l4Unchecked.length > 0) {
+          report += `\nLevel 4 Priorities (${l4Unchecked.length}):\n`;
+          l4Unchecked.forEach(item => {
+            report += `• ${item.text}\n`;
+          });
+        } else {
+          report += `\nLevel 4 Priorities: All Level 4 skills mastered!\n`;
+        }
+
+        if (earlierGaps.length > 0) {
+          report += `\nEarlier Level Gaps:\n`;
+          earlierGaps.forEach(group => {
+            report += `[${group.title} - ${group.items.length} remaining]\n`;
+            group.items.slice(0, 5).forEach(item => {
+              report += `• ${item.text}\n`;
+            });
+            if (group.items.length > 5) {
+              report += `  ...and ${group.items.length - 5} more in ${group.title}\n`;
+            }
+          });
+        }
+      }
+
+      return report.trim();
+    }
+
+    // =========================================================================
+    // Send Report via ntfy.sh
+    // =========================================================================
+    async function sendToNtfy() {
+      const topic = document.getElementById('ntfy-topic').value.trim();
+      const serverInput = document.getElementById('ntfy-server').value.trim() || 'https://ntfy.sh';
+      const serverUrl = serverInput.replace(/\/+$/, '');
+
+      if (!topic) {
+        showToast('Please enter your ntfy topic name in Settings first.', 'error');
+        document.getElementById('settings-panel').classList.remove('hidden');
+        document.getElementById('ntfy-topic').focus();
+        return;
+      }
+
+      const sendBtn = document.getElementById('send-ntfy-btn');
+      const sendBtnText = document.getElementById('send-btn-text');
+      const headerSendBtn = document.getElementById('header-send-btn');
+
+      const originalText = sendBtnText.textContent;
+      sendBtn.disabled = true;
+      headerSendBtn.disabled = true;
+      sendBtnText.textContent = 'Sending...';
+
+      const studentName = document.getElementById('student-name').value.trim();
+      const title = studentName
+        ? `Year 4 Maths Checklist: ${studentName}`
+        : 'Year 4 Maths Checklist Results';
+
+      const reportBody = generateReportText();
+
+      try {
+        const response = await fetch(`${serverUrl}/${encodeURIComponent(topic)}`, {
+          method: 'POST',
+          headers: {
+            'Title': title,
+            'Tags': 'white_check_mark,memo'
+          },
+          body: reportBody
+        });
+
+        if (!response.ok) {
+          throw new Error(`Server responded with ${response.status}`);
+        }
+
+        showToast(`Results sent to ntfy topic "${topic}"!`, 'success');
+      } catch (err) {
+        console.error('ntfy send error:', err);
+        showToast(`Failed to send via ntfy (${err.message}). You can use "Copy Report" as a backup.`, 'error');
+      } finally {
+        sendBtn.disabled = false;
+        headerSendBtn.disabled = false;
+        sendBtnText.textContent = originalText;
+      }
+    }
+
+    // =========================================================================
+    // Copy Report to Clipboard (iFrame-safe fallback)
+    // =========================================================================
+    function copyReportToClipboard() {
+      const text = generateReportText();
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        const ok = document.execCommand('copy');
+        if (ok) {
+          showToast('Report copied to clipboard!', 'success');
+        } else {
+          showToast('Could not copy report. Please try again.', 'error');
+        }
+      } catch (e) {
+        showToast('Clipboard copy failed.', 'error');
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    }
+
+    // =========================================================================
+    // Toast Notification Helper
+    // =========================================================================
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const styles = {
+        success: 'bg-emerald-600 text-white border-emerald-700',
+        error: 'bg-rose-600 text-white border-rose-700',
+        info: 'bg-slate-800 text-white border-slate-900'
+      };
+      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg border text-sm font-medium transition-all duration-300 opacity-0 translate-y-[-8px] ${styles[type] || styles.info}`;
+      toast.textContent = message;
+
+      container.appendChild(toast);
+      requestAnimationFrame(() => {
+        toast.classList.remove('opacity-0', 'translate-y-[-8px]');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-[-8px]');
+        setTimeout(() => toast.remove(), 300);
+      }, 3800);
+    }
+
+    // =========================================================================
+    // Event Listeners
+    // =========================================================================
+    function bindEvents() {
+      // Toggle settings panel
+      document.getElementById('toggle-settings-btn').addEventListener('click', () => {
+        document.getElementById('settings-panel').classList.toggle('hidden');
+      });
+
+      // Persist inputs
+      ['ntfy-topic', 'ntfy-server', 'student-name'].forEach(id => {
+        document.getElementById(id).addEventListener('input', saveSettings);
+      });
+
+      // Send buttons
+      document.getElementById('send-ntfy-btn').addEventListener('click', sendToNtfy);
+      document.getElementById('header-send-btn').addEventListener('click', sendToNtfy);
+
+      // Copy report
+      document.getElementById('copy-report-btn').addEventListener('click', copyReportToClipboard);
+
+      // Filter buttons
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.dataset.filter;
+          document.querySelectorAll('.filter-btn').forEach(b => {
+            b.classList.remove('bg-white', 'text-slate-900', 'shadow-sm', 'font-semibold');
+            b.classList.add('text-slate-600', 'font-medium');
+          });
+          btn.classList.add('bg-white', 'text-slate-900', 'shadow-sm', 'font-semibold');
+          btn.classList.remove('text-slate-600', 'font-medium');
+          renderLevels();
+        });
+      });
+
+      // Expand / Collapse All
+      document.getElementById('expand-all-btn').addEventListener('click', () => {
+        CURRICULUM_DATA.forEach(l => expandedLevels[l.id] = true);
+        renderLevels();
+      });
+      document.getElementById('collapse-all-btn').addEventListener('click', () => {
+        expandedLevels = {};
+        renderLevels();
+      });
+
+      // Reset modal
+      const confirmModal = document.getElementById('confirm-modal');
+      document.getElementById('reset-progress-btn').addEventListener('click', () => {
+        confirmModal.classList.remove('hidden');
+      });
+      document.getElementById('cancel-reset-btn').addEventListener('click', () => {
+        confirmModal.classList.add('hidden');
+      });
+      document.getElementById('confirm-reset-btn').addEventListener('click', () => {
+        checkedItems = {};
+        saveChecks();
+        renderLevels();
+        updateProgressUI();
+        confirmModal.classList.add('hidden');
+        showToast('All checkboxes have been cleared.', 'info');
+      });
+
+      // Delegated events for accordions & checkboxes
+      const container = document.getElementById('levels-container');
+      container.addEventListener('click', (e) => {
+        const checkAllBtn = e.target.closest('[data-check-all]');
+        if (checkAllBtn) {
+          const level = CURRICULUM_DATA.find(l => l.id === checkAllBtn.dataset.checkAll);
+          if (level) {
+            level.items.forEach(item => checkedItems[item.id] = true);
+            saveChecks();
+            renderLevels();
+            updateProgressUI();
+          }
+          return;
+        }
+
+        const uncheckAllBtn = e.target.closest('[data-uncheck-all]');
+        if (uncheckAllBtn) {
+          const level = CURRICULUM_DATA.find(l => l.id === uncheckAllBtn.dataset.uncheckAll);
+          if (level) {
+            level.items.forEach(item => delete checkedItems[item.id]);
+            saveChecks();
+            renderLevels();
+            updateProgressUI();
+          }
+          return;
+        }
+
+        const toggleHeader = e.target.closest('[data-toggle-level]');
+        if (toggleHeader) {
+          const levelId = toggleHeader.dataset.toggleLevel;
+          expandedLevels[levelId] = !expandedLevels[levelId];
+          renderLevels();
+        }
+      });
+
+      container.addEventListener('change', (e) => {
+        if (e.target.matches('input[data-item-id]')) {
+          const itemId = e.target.dataset.itemId;
+          if (e.target.checked) {
+            checkedItems[itemId] = true;
+          } else {
+            delete checkedItems[itemId];
+          }
+          saveChecks();
+          updateProgressUI();
+          renderLevels();
+        }
+      });
+    }
+
+    // Start app on load
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
